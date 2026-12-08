@@ -35,18 +35,18 @@ Taken from the playbook's "Setup before anything runs". Items marked "(not confi
 
 ## Stage 3: project kit (every project)
 - [x] **Agent:** rules, role files and the file templates. AGENTS.md and CLAUDE.md are filled in; role files for lead, designer, QA and challenger are in `.claude/agents/`. Other docs get added when there's something to put in them.
-- [x] **Agent:** automatic checks (style, types, tests, build): `npm run check` locally, and `.github/workflows/ci.yml` on every pull request into `staging` or `main`. Passed locally on 2026-12-08; not yet run on GitHub.
-- [ ] **Agent proposes, you apply:** protected branches and merge rules. Staging merges automatically after required checks, QA included. Production requires your approval.
-  Proposal (apply after the first push, once the `staging` branch exists). In the repository, open **Settings → Rules → Rulesets → New branch ruleset**:
+- [x] **Agent:** automatic checks (style, types, tests, build): `npm run check` locally, and `.github/workflows/ci.yml` on every pull request into `staging` or `main`. Passed locally and on GitHub (main and staging) on 2026-12-08.
+- [x] **Agent proposes, you apply:** protected branches and merge rules. Staging merges automatically after required checks, QA included. Production requires your approval.
+  Applied 2026-12-08 from `docs/rulesets/main.json` and `docs/rulesets/staging.json`; checked from GitHub: both active, bypass lists empty. Vercel connected by the founder. Original proposal: In the repository, open **Settings → Rules → Rulesets → New branch ruleset**:
   - **`main`:** require a pull request with 1 approval (yours), require the "Checks" status check, block force pushes and deletion, merge commits only, and leave the bypass list empty.
   - **`staging`:** require a pull request, require the "Checks" status check, block force pushes and deletion, squash merges only, and leave the bypass list empty.
   - QA as a required check comes later (see below).
-- [ ] **You:** turn on "Do not allow bypassing the above settings", so the rules bind administrators too. In rulesets, that means leaving the bypass list empty (not confirmed)
+- [x] **You:** turn on "Do not allow bypassing the above settings", so the rules bind administrators too. In rulesets, that means leaving the bypass list empty (not confirmed)
 - [ ] **You:** confirm agents can't change branch rules or the workflow files that run them (not confirmed). `.claude/settings.json` denies agents editing workflows, role files and their own settings; Stage 4 tests it
 - [ ] **You, with the lead:** decide how QA approves. GitHub doesn't let a pull request's author approve it, and all agents may share the app's identity. So QA reports as a required automatic check that the builder can't fake (not confirmed).
 
 Blocks live in different places, so set each one up separately:
-- [ ] **Production (agent proposes, you apply):** branch rules and hosting permissions
+- [x] **Production (agent proposes, you apply):** branch rules and hosting permissions
 - [ ] **Secrets (agent sets hooks, you add secrets):** runs get only the secrets they need, none of them live ones; agent hooks refuse to read secret files. Done so far: `.claude/settings.json` denies reading `.env` files; the Claude workflow gets only your token. Still to do: you add the `recipe-saver-test` keys when milestone 1 needs them (not confirmed: that the deny rules hold in GitHub Actions)
 - [ ] **Deleting (agent):** agent hooks and database permissions. Done so far: `.claude/settings.json` denies force-pushing, pushing to `main` and resetting the database. Database permissions get set when the tables are made in milestone 1
 - [ ] **Spending (you):** limits in each provider's billing settings. With Max, Claude's limit is your plan's usage limit; check hosting and database stay on free tiers with no card on file, where the provider allows it.
