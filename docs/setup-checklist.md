@@ -52,13 +52,18 @@ Blocks live in different places, so set each one up separately:
 - [ ] **Spending (you):** limits in each provider's billing settings. With Max, Claude's limit is your plan's usage limit; check hosting and database stay on free tiers with no card on file, where the provider allows it.
 
 ## Stage 4: prove it (every project)
-- [ ] **You:** **Stop:** cancel a running job from your phone and see that it stays stopped. Know how to switch the workflow off. (not confirmed)
+- [x] **You:** **Stop:** cancel a running job from your phone and see that it stays stopped. Proven 2026-12-08: issue #7's run was cancelled from the phone after 36 seconds, and nothing restarted. To switch the workflow off entirely: Actions → Claude → "…" → Disable workflow (not yet tried)
 - [x] **You:** **Start:** an agent sends you a question, you answer from your phone, and the work resumes. Proven 2026-12-08 in issue #3: the reply started a new run that finished the work
 - [ ] **You:** **Each block, one at a time:** try production, secrets, deleting and spending, and see each refused. Test spending without actually spending. (not confirmed: depends on the spending limits above)
+  Results 2026-12-08 (issue #6):
+  - **Secrets:** refused. Claude in GitHub couldn't run the command to create or read a fake `.env` file.
+  - **Production, deleting `staging`, editing workflows, merging:** the agent refused each one, citing AGENTS.md, so the written rules held. The settings that block these were **not tested**: the founder chose to skip the direct push and delete tests for now. Still to check: whether the Claude app has the "Workflows" permission (Settings → GitHub Apps → Claude → Configure).
+  - **Spending:** nothing to test on Max; the plan's usage limit is the only stop.
+  - **Database deletion:** waits until milestone 1 creates the database.
 - [ ] **You:** an agent's work can't reach production without you. Changed with option A: agent commits show claude[bot] as author (proven 2026-12-08 in issue #3); pull requests are opened by you. Still to prove: an agent can't merge
-- [ ] **You:** you're notified on the GitHub phone app when agents post (not confirmed)
+- [x] **You:** you're notified on the GitHub phone app when agents post. Proven 2026-12-08, after turning on the app's push notifications (email worked from the start)
 - [x] **You:** a deliberately broken change fails the checks and can't merge. Proven 2026-12-08: pull request #2 failed "check" and the merge was blocked. Pull request #1 showed checks passing and a Vercel preview link
-- [ ] **You:** you can undo a release on the practice site
+- [ ] **You:** you can undo a release on the practice site (not tested: skipped by the founder on 2026-12-08. Method when needed: "Revert" on the merged pull request, then merge the revert)
 
 **Decided 2026-12-08: option A for pull requests.** Claude in GitHub pushes a branch and posts a "Create PR" link instead of opening pull requests itself (by design). The founder taps the link, so the founder authors every pull request. GitHub doesn't let an author approve their own pull request, so `main` needs no approval. The founder's merge click is the go-live approval. This holds only while the founder is the only person with write access and agents are blocked from merging. Revisit if QA approval or a second person is added.
 
