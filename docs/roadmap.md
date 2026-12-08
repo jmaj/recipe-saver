@@ -27,5 +27,7 @@ Tickets and sizes come when building starts.
 ## Later
 - **Want-to-cook list with a weekly phone reminder.** It targets forgetting directly, but it's more than milestone 1 needs.
 
+- **Photo-grid layout for the book.** The list is the milestone 1 layout; cards keep their photo link so a grid can be added later.
+
 ## Killed
 - None.
