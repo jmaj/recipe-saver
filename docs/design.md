@@ -57,8 +57,8 @@ Every tool piles planning, shopping or sharing on top of saving. None says what 
 - **Touch.** Every tap target at least 44px, main buttons 52 to 56px, the save button pinned within thumb reach on a phone.
 - **Light and dark.** Follows the phone's setting. Dark uses warm browns, not blue-grey, and a lighter accent so the button stays readable.
 
-## Decisions for you
+## Decisions (founder, 2026-12-08)
 
-1. **After saving, where do you land?** In the book with the new card on top and a short "Saved to Dinner" line, or on the full card. *Recommendation: the book.* Saving happens mid-browsing; you want to get back, not read.
-2. **Book layout: list or photo grid?** *Recommendation: list,* as drafted. More recipes per screen and longer titles. A grid hides titles and depends on photos we don't control.
-3. **Show ingredients and steps on the check screen, or fold them away?** *Recommendation: folded,* with a count. Category and tags are what you're there to fix; you can still open the rest if the count looks wrong.
+1. **After saving:** land in the book with the new card on top and a short "Saved to Dinner" line.
+2. **Book layout:** a list, with the photo kept as a thumbnail on each row. Every card keeps its photo link, so a photo-grid layout can be added later without changing what's stored.
+3. **Check screen:** ingredients and steps folded away behind a count, which opens to show them.
