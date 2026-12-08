@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooking: Smoky tomato lentils (design draft)</title>
+<style>
+:root{
+  --bg:#F7F4EE;--surface:#FFFFFF;--ink:#1E1A16;--muted:#6B6259;--line:#E2DACE;
+  --accent:#A8431C;--accent-ink:#FFFFFF;--accent-soft:#F5E2D6;--ok:#2F6B3A;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  --size:22px;color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#161310;--surface:#221E1A;--ink:#F2ECE4;--muted:#AEA396;--line:#3A332C;
+  --accent:#F0915F;--accent-ink:#1A120C;--accent-soft:#3D2619;--ok:#8FCB97;color-scheme:dark}}
+html:has(#dark:checked){
+  --bg:#161310;--surface:#221E1A;--ink:#F2ECE4;--muted:#AEA396;--line:#3A332C;
+  --accent:#F0915F;--accent-ink:#1A120C;--accent-soft:#3D2619;--ok:#8FCB97;color-scheme:dark}
+html:has(#sz2:checked){--size:26px}
+html:has(#sz3:checked){--size:31px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 var(--sans)}
+.review{font:13px/1.4 var(--sans);background:#2B2620;color:#E9E2D8;padding:6px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.review a{color:#F3B38F}
+.review label{display:flex;gap:6px;align-items:center;min-height:32px}
+.top{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:4px 8px 4px 4px;gap:8px}
+.back{display:inline-flex;align-items:center;min-height:52px;padding:0 12px;color:var(--ink);text-decoration:none;font-size:17px}
+.awake{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.awake::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.sizes{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.sizes input{position:absolute;opacity:0;pointer-events:none}
+.sizes label{min-width:48px;min-height:48px;display:grid;place-items:center;cursor:pointer;font-family:var(--serif);font-weight:600}
+.sizes label+input+label{border-left:1px solid var(--line)}
+.sizes input:checked+label{background:var(--ink);color:var(--bg)}
+.sizes input:focus-visible+label{outline:3px solid var(--accent);outline-offset:-3px}
+main{max-width:1100px;margin:0 auto;padding:8px 16px 64px}
+h1{font:600 calc(var(--size) + 8px)/1.15 var(--serif);margin:16px 0 6px}
+.sub{color:var(--muted);font-size:16px;margin:0 0 20px}
+h2{font:700 15px var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:24px 0 8px;display:flex;justify-content:space-between;align-items:center}
+form{margin:0}
+.ing{list-style:none;margin:0;padding:0;counter-reset:ticked}
+.ing li{border-bottom:1px solid var(--line)}
+.ing label{display:flex;gap:16px;align-items:flex-start;padding:14px 4px;min-height:64px;cursor:pointer;font-size:var(--size);line-height:1.3}
+.ing input{appearance:none;-webkit-appearance:none;flex:none;width:34px;height:34px;margin:0;border:2.5px solid var(--muted);border-radius:9px;background:var(--surface);display:grid;place-items:center;cursor:pointer}
+.ing input:checked{background:var(--ok);border-color:var(--ok);counter-increment:ticked}
+.ing input:checked::after{content:"";width:9px;height:17px;border:solid var(--surface);border-width:0 3.5px 3.5px 0;transform:translateY(-2px) rotate(45deg)}
+.ing input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ing label:has(input:checked) span{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}
+.qty{font-weight:700}
+.tally{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;font-size:16px;color:var(--muted)}
+.tally output::before{content:counter(ticked) " of 9 ticked"}
+.reset{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 16px var(--sans);cursor:pointer}
+.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+.steps li{counter-increment:step}
+.steps input{position:absolute;opacity:0;pointer-events:none}
+.steps label{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:16px 12px 16px 8px;border-radius:14px;border-left:5px solid transparent;cursor:pointer;font-size:var(--size);line-height:1.45}
+.steps label::before{content:counter(step);font:700 calc(var(--size) + 2px)/1.3 var(--serif);color:var(--accent)}
+.steps input:checked+label{background:var(--surface);border-left-color:var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.steps input:focus-visible+label{outline:3px solid var(--accent)}
+.tip{font-size:15px;color:var(--muted);margin:0 0 8px}
+.source{margin-top:28px;font-size:15px;color:var(--muted)}
+.source a{color:var(--accent);display:inline-flex;min-height:44px;align-items:center}
+@media (min-width:900px){
+  .cols{display:grid;grid-template-columns:minmax(300px,2fr) 3fr;gap:40px;align-items:start}
+  .cols>section:first-child{position:sticky;top:72px}
+}
+</style>
+</head>
+<body>
+<div class="review"><span>Design draft · <a href="index.html">all screens</a></span><label><input type="checkbox" id="dark"> Dark</label></div>
+
+<div class="top"><div class="top-in">
+  <a class="back" href="book.html">← Card</a>
+  <span class="awake">Screen stays on</span>
+  <div class="sizes" role="radiogroup" aria-label="Text size">
+    <input type="radio" name="sz" id="sz1" checked><label for="sz1" style="font-size:16px" aria-label="Large text">A</label>
+    <input type="radio" name="sz" id="sz2"><label for="sz2" style="font-size:20px" aria-label="Larger text">A</label>
+    <input type="radio" name="sz" id="sz3"><label for="sz3" style="font-size:25px" aria-label="Largest text">A</label>
+  </div>
+</div></div>
+
+<main>
+  <h1>Smoky tomato lentils with crispy onions</h1>
+  <p class="sub">Serves 4 · about 45 minutes</p>
+
+  <div class="cols">
+  <section aria-labelledby="h-ing">
+    <h2 id="h-ing">Ingredients</h2>
+    <form>
+      <ul class="ing">
+        <li><label><input type="checkbox" checked><span><span class="qty">250 g</span> brown lentils, rinsed</span></label></li>
+        <li><label><input type="checkbox" checked><span><span class="qty">2</span> onions, one diced, one thinly sliced</span></label></li>
+        <li><label><input type="checkbox"><span><span class="qty">3</span> garlic cloves, grated</span></label></li>
+        <li><label><input type="checkbox"><span><span class="qty">1 tin</span> chopped tomatoes</span></label></li>
+        <li><label><input type="checkbox"><span><span class="qty">2 tsp</span> smoked paprika</span></label></li>
+        <li><label><input type="checkbox"><span><span class="qty">1 tsp</span> ground cumin</span></label></li>
+        <li><label><input type="checkbox"><span><span class="qty">700 ml</span> vegetable stock</span></label></li>
+        <li><label><input type="checkbox"><span><span class="qty">4 tbsp</span> olive oil</span></label></li>
+        <li><label><input type="checkbox"><span>Lemon and yoghurt, to serve</span></label></li>
+      </ul>
+      <div class="tally"><output></output><button class="reset" type="reset">Clear ticks</button></div>
+    </form>
+  </section>
+
+  <section aria-labelledby="h-steps">
+    <h2 id="h-steps">Steps</h2>
+    <p class="tip">Tap a step to keep your place.</p>
+    <ol class="steps">
+      <li><input type="radio" name="step" id="st1"><label for="st1"><span>Warm 2 tablespoons of the oil in a wide pan. Cook the diced onion over a medium heat for 8 minutes, until soft.</span></label></li>
+      <li><input type="radio" name="step" id="st2" checked><label for="st2"><span>Stir in the garlic, paprika and cumin. Give it one minute, just until it smells toasty.</span></label></li>
+      <li><input type="radio" name="step" id="st3"><label for="st3"><span>Add the lentils, tomatoes and stock. Simmer with the lid half on for 25 to 30 minutes, stirring now and then.</span></label></li>
+      <li><input type="radio" name="step" id="st4"><label for="st4"><span>Meanwhile, fry the sliced onion in the rest of the oil until deep brown and crisp. Drain on paper.</span></label></li>
+      <li><input type="radio" name="step" id="st5"><label for="st5"><span>Season the lentils with salt and a good squeeze of lemon. Loosen with a splash of water if thick.</span></label></li>
+      <li><input type="radio" name="step" id="st6"><label for="st6"><span>Serve with yoghurt and the crispy onions on top.</span></label></li>
+    </ol>
+    <p class="source">From fieldkitchen.example · <a href="#">Open the original</a></p>
+  </section>
+  </div>
+</main>
+</body>
+</html>
