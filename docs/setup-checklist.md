@@ -25,7 +25,7 @@ Taken from the playbook's "Setup before anything runs". Items marked "(not confi
 - [x] **You:** create a public GitHub repository named `recipe-saver`, empty: no README, licence or .gitignore (checked: public and empty)
 - [x] **You:** two-step sign-in on each
 - [x] **You:** two Supabase projects, `recipe-saver-test` and `recipe-saver-live`, on the free plan. Save each database password in your password manager, not in a file or a chat
-- [ ] **You:** create a subscription token on your computer with `claude setup-token` (Max plan). Do this at Stage 2, right before saving it to GitHub, so it never sits anywhere else. Keep it out of chats and files.
+- [x] **You:** create a subscription token on your computer with `claude setup-token` (Max plan). Do this at Stage 2, right before saving it to GitHub, so it never sits anywhere else. Keep it out of chats and files.
 - [ ] *Only if you switch to pay-per-use:* **You:** a Claude API account, with a spending limit under the project's ceiling (not confirmed: that the limit can be set and really stops runs)
 
 ## Stage 2: connections (once: skip if done before; then check per project)
