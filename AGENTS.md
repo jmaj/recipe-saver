@@ -36,7 +36,9 @@ Plain names, short functions. Comments say why, not what.
 Never commit directly to production or staging. `main` is production; `staging` is the practice site.
 Work goes on a branch from `staging`, then a pull request into `staging` (squash merge) after the checks
 and QA pass. `staging` goes to `main` by merge commit. Anything you may want to undo alone gets its own
-pull request. Only the founder merges to production. Risky database changes wait for the founder.
+pull request. Only the founder merges to production.
+Claude in GitHub doesn't open pull requests: it pushes a branch and posts a "Create PR" link, and the
+founder opens the pull request. Never merge a pull request yourself, into any branch. Risky database changes wait for the founder.
 
 ## Secrets
 Never read, print or commit real values. The founder adds them.
