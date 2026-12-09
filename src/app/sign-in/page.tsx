@@ -1,14 +1,25 @@
+import { BookIcon } from "@/components/icons";
 import { SignInForm } from "./sign-in-form";
 
 export default async function SignInPage({ searchParams }: PageProps<"/sign-in">) {
   const { next } = await searchParams;
   return (
-    <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-8 px-4 py-12">
-      <div className="flex flex-col gap-2">
-        <h1 className="font-serif text-3xl">Recipe Saver</h1>
-        <p className="text-muted">Sign in to your recipe book.</p>
+    <main className="flex flex-1 items-center justify-center bg-subtle px-4 py-12">
+      <div className="flex w-full max-w-[400px] flex-col gap-6">
+        <div className="flex items-center gap-2.5 font-bold tracking-tight">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-ink text-on-ink">
+            <BookIcon className="size-[18px]" />
+          </span>
+          Recipe Saver
+        </div>
+        <div className="flex flex-col gap-6 rounded-xl border border-line bg-canvas p-6 shadow-lift sm:p-8">
+          <div className="flex flex-col gap-1">
+            <h1 className="text-2xl font-bold">Sign in</h1>
+            <p className="text-text-2">to your recipe book.</p>
+          </div>
+          <SignInForm next={typeof next === "string" ? next : "/"} />
+        </div>
       </div>
-      <SignInForm next={typeof next === "string" ? next : "/"} />
     </main>
   );
 }

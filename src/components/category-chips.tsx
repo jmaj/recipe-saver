@@ -5,9 +5,11 @@ import { CATEGORIES, type Category } from "@/lib/recipes/types";
 export function CategoryChips({
   value,
   onChange,
+  hint,
 }: {
   value: Category;
   onChange: (category: Category) => void;
+  hint?: string;
 }) {
   return (
     <fieldset className="flex flex-col gap-2">
@@ -21,8 +23,10 @@ export function CategoryChips({
               type="button"
               aria-pressed={selected}
               onClick={() => onChange(category)}
-              className={`h-11 rounded-full border px-4 text-[15px] ${
-                selected ? "border-ink bg-ink text-bg" : "border-line bg-surface"
+              className={`h-10 rounded-full border px-3.5 text-sm font-medium transition-colors ${
+                selected
+                  ? "border-ink bg-ink text-on-ink"
+                  : "border-line bg-canvas text-text-2 hover:border-line-strong hover:text-ink"
               }`}
             >
               {category}
@@ -30,6 +34,7 @@ export function CategoryChips({
           );
         })}
       </div>
+      {hint ? <p className="text-sm text-muted">{hint}</p> : null}
     </fieldset>
   );
 }

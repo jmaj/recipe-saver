@@ -1,6 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
+import { AlertIcon } from "@/components/icons";
+import { buttonPrimary, field, label } from "@/components/ui";
 import { signIn, type SignInState } from "./actions";
 
 const initialState: SignInState = { error: null, email: "" };
@@ -9,10 +11,10 @@ export function SignInForm({ next }: { next: string }) {
   const [state, formAction, pending] = useActionState(signIn, initialState);
 
   return (
-    <form action={formAction} className="flex flex-col gap-4">
+    <form action={formAction} className="flex flex-col gap-5">
       <input type="hidden" name="next" value={next} />
-      <label className="flex flex-col gap-1.5 text-sm font-medium">
-        Email
+      <label className="flex flex-col gap-1.5">
+        <span className={label}>Email</span>
         <input
           name="email"
           type="email"
@@ -21,28 +23,28 @@ export function SignInForm({ next }: { next: string }) {
           key={state.email}
           defaultValue={state.email}
           required
-          className="h-12 rounded-xl border border-line bg-surface px-3.5 text-base font-normal"
+          className={`${field} h-11`}
         />
       </label>
-      <label className="flex flex-col gap-1.5 text-sm font-medium">
-        Password
+      <label className="flex flex-col gap-1.5">
+        <span className={label}>Password</span>
         <input
           name="password"
           type="password"
           autoComplete="current-password"
           required
-          className="h-12 rounded-xl border border-line bg-surface px-3.5 text-base font-normal"
+          className={`${field} h-11`}
         />
       </label>
       {state.error ? (
-        <p role="alert" className="text-sm text-accent">
-          {state.error}
+        <p role="alert" className="flex items-center gap-2 rounded-lg border border-danger/30 bg-danger/5 px-3 py-2.5 text-sm text-danger">
+          <AlertIcon className="size-4" /> {state.error}
         </p>
       ) : null}
       <button
         type="submit"
         disabled={pending}
-        className="h-13 rounded-xl bg-accent text-base font-semibold text-accent-ink disabled:opacity-60"
+        className={`${buttonPrimary} mt-1 w-full`}
       >
         {pending ? "Signing in…" : "Sign in"}
       </button>

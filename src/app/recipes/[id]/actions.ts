@@ -12,7 +12,7 @@ export async function saveChanges(id: string, formData: FormData) {
   const category = readCategory(formData.get("category"));
   const title = readText(formData.get("title"), 200);
   const ingredients = textToSections(formData.get("ingredients"));
-  const steps = textToSections(formData.get("steps"));
+  const steps = textToSections(formData.get("steps"), true);
 
   await updateRecipe(id, {
     sourceUrl,
