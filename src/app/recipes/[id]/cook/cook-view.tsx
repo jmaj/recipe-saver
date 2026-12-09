@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { CheckIcon, CloseIcon } from "@/components/icons";
 import { buttonPrimary, buttonSecondary } from "@/components/ui";
 import { hostOf } from "@/lib/recipes/host";
-import { countItems, type Section } from "@/lib/recipes/types";
+import { countItems, type Section, stepStarts } from "@/lib/recipes/types";
 
 // Even the smallest size stays readable from the counter.
 const SIZES = [
@@ -65,8 +65,7 @@ export function CookView({
   const [current, setCurrent] = useState<string | null>(null);
   const awake = useScreenAwake();
   const total = countItems(ingredients);
-  // Step numbers carry on across headings.
-  const firstNumber = steps.map((_, i) => 1 + countItems(steps.slice(0, i)));
+  const firstNumber = stepStarts(steps);
 
   function toggle(key: string) {
     setTicked((prev) => {

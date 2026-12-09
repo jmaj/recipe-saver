@@ -10,7 +10,8 @@ import { TagEditor } from "@/components/tag-editor";
 import { buttonGhost, buttonPrimary, buttonSecondary, field, label } from "@/components/ui";
 import { hostOf } from "@/lib/recipes/host";
 import { extractUrl } from "@/lib/recipes/link";
-import { countItems, type Category, type RecipeDraft } from "@/lib/recipes/types";
+import { countItems, type Category, type RecipeDraft, emptyDraft } from "@/lib/recipes/types";
+import type { TagCount } from "@/lib/recipes/book";
 import { useRecipeActions } from "@/components/recipe-actions";
 import { readRecipe } from "./actions";
 
@@ -33,7 +34,7 @@ export function SaveFlow({
   tagCounts,
 }: {
   sharedText: string;
-  tagCounts: { tag: string; count: number }[];
+  tagCounts: TagCount[];
 }) {
   const [stage, setStage] = useState<Stage>({ name: "enter" });
   const [link, setLink] = useState(sharedText);
@@ -85,17 +86,7 @@ export function SaveFlow({
     setStage({
       name: "incomplete",
       reason: "You stopped reading the page.",
-      draft: {
-        sourceUrl: url,
-        title: null,
-        photoUrl: null,
-        ingredients: [],
-        steps: [],
-        category: "Other",
-        tags: [],
-        incomplete: true,
-        missing: ["title", "ingredients", "steps"],
-      },
+      draft: emptyDraft(url),
     });
   }
 
@@ -271,7 +262,7 @@ function CheckAndSave({
   tagCounts,
 }: {
   draft: RecipeDraft;
-  tagCounts: { tag: string; count: number }[];
+  tagCounts: TagCount[];
 }) {
   const [title, setTitle] = useState(draft.title ?? "");
   const [category, setCategory] = useState<Category>(draft.category);

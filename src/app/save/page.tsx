@@ -2,7 +2,8 @@ import { BookView } from "@/app/book-view";
 import { GuestSave } from "@/app/guest-pages";
 import { AppShell } from "@/components/shell/app-shell";
 import { getSessionUser } from "@/lib/auth";
-import { countCategories, getTagCounts, listRecipes } from "@/lib/recipes/data";
+import { countCategories, countTags } from "@/lib/recipes/book";
+import { listRecipes } from "@/lib/recipes/data";
 import { SaveFlow } from "./save-flow";
 
 export default async function SavePage({ searchParams }: PageProps<"/save">) {
@@ -12,8 +13,9 @@ export default async function SavePage({ searchParams }: PageProps<"/save">) {
   // Android's share sheet may put the link in "url" or inside "text".
   const shared = [first(params.url), first(params.text)].join(" ").trim();
   if (!(await getSessionUser())) return <GuestSave sharedText={shared} />;
-  const [tagCounts, recipes] = await Promise.all([getTagCounts(), listRecipes()]);
+  const recipes = await listRecipes();
   const counts = countCategories(recipes.map((r) => r.category));
+  const tagCounts = countTags(recipes.map((r) => r.tags));
 
   return (
     <>

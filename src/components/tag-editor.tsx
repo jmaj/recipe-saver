@@ -1,5 +1,7 @@
 "use client";
 
+import type { TagCount } from "@/lib/recipes/book";
+import { TAG_LIMIT, TAG_MAX_LENGTH } from "@/lib/recipes/tags";
 import { useId, useState } from "react";
 
 // Existing tags come first as you type, so "weeknight" stays one tag.
@@ -10,7 +12,7 @@ export function TagEditor({
 }: {
   tags: string[];
   onChange: (tags: string[]) => void;
-  tagCounts: { tag: string; count: number }[];
+  tagCounts: TagCount[];
 }) {
   const [text, setText] = useState("");
   const listId = useId();
@@ -22,8 +24,8 @@ export function TagEditor({
   const exact = tagCounts.some((t) => t.tag === typed) || tags.includes(typed);
 
   function add(tag: string) {
-    const clean = tag.trim().toLowerCase().slice(0, 30);
-    if (clean && !tags.includes(clean) && tags.length < 8) onChange([...tags, clean]);
+    const clean = tag.trim().toLowerCase().slice(0, TAG_MAX_LENGTH);
+    if (clean && !tags.includes(clean) && tags.length < TAG_LIMIT) onChange([...tags, clean]);
     setText("");
   }
 
@@ -58,8 +60,8 @@ export function TagEditor({
             add(suggestions[0] && !exact ? suggestions[0].tag : text);
           }
         }}
-        placeholder={tags.length >= 8 ? "8 tags is the limit" : "Add a tag"}
-        disabled={tags.length >= 8}
+        placeholder={tags.length >= TAG_LIMIT ? `${TAG_LIMIT} tags is the limit` : "Add a tag"}
+        disabled={tags.length >= TAG_LIMIT}
         autoComplete="off"
         className="h-11 w-full rounded-lg border border-line bg-canvas px-3.5 text-[15px] placeholder:text-muted hover:border-line-strong"
       />

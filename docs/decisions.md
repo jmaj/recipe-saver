@@ -39,5 +39,11 @@ The limit (30 reads an hour per visitor) lives in a database function, `allow_pa
 
 ## 2026-12-09: Creating and deleting accounts
 - **Creating:** email and password, at least 8 characters. There's no password reset, because this site can't send email; the form says so. Supabase rejects addresses on reserved test domains (such as example.test), so testing needs a real-looking address.
-- **Moving guest recipes:** after the account is made, the browser sends its recipes in batches of 50. The server rebuilds each one with the save form's rules, and each batch is removed from the browser only once it's in the account, so a failure halfway loses nothing and duplicates nothing. Signing in to an existing account doesn't move anything; those recipes reappear after signing out.
+- **Moving guest recipes:** after the account is made, the browser sends its recipes in batches of 50. The server rebuilds each one with the save form's rules, and each batch is removed from the browser only once it's in the account, so a failure halfway loses nothing and duplicates nothing. Signing in to an existing account doesn't move them automatically: the book offers "Move to my account" while any are left on the device. Each moved recipe keeps its guest id, so a retry after a lost response skips the ones already there.
 - **Deleting:** a database function (`delete_my_account`) deletes only the caller's own account, and the recipes go with it. No admin key is needed in the app.
+
+## 2026-12-09: Hardening after a code review
+- **Limits in the database too:** anyone signed in can write to their own rows through Supabase's public API, skipping the app. So the database checks lengths, link formats and list sizes, and caps each account at 500 recipes (`0004_hardening.sql`). Rows from before are left alone.
+- **Page reads** are counted under a lock, so parallel requests can't slip past 30.
+- **Address checks** for reading pages use Node's `BlockList` and allow IPv6 only in the public range, which closes tricks that hide a private IPv4 address inside an IPv6 one.
+- **Signing out** signs out this device only, and resets the 30-day clock, so a stale date can't sign someone out right after they sign back in.

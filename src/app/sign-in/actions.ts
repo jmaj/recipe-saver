@@ -1,6 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { safeNext } from "@/lib/auth/next-path";
+import { clearActivityClock, startActivityClock } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 
 export type SignInState = { error: string | null; email: string };
@@ -22,18 +24,15 @@ export async function signIn(
     // Same message for every failure, so it doesn't reveal which accounts exist.
     return { error: "That email and password don't match.", email };
   }
+  await startActivityClock();
   redirect(next);
-}
-
-// Only our own pages: a path starting with one "/", never "//" or a full
-// address, so a link can't send you to another site after signing in.
-function safeNext(value: FormDataEntryValue | null): string {
-  return typeof value === "string" && /^\/(?![\\/])/.test(value) ? value : "/";
 }
 
 export async function signOut() {
   const supabase = await createClient();
-  await supabase.auth.signOut();
+  // This device only; other devices stay signed in.
+  await supabase.auth.signOut({ scope: "local" });
+  await clearActivityClock();
   // Back to this device's guest book.
   redirect("/");
 }

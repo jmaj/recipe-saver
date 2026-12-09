@@ -7,7 +7,5 @@ export default defineConfig({
   },
   test: {
     include: ["src/**/*.test.{ts,tsx}"],
-    // No tests exist until milestone 1; don't fail the check before then.
-    passWithNoTests: true,
   },
 });

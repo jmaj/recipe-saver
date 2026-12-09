@@ -6,7 +6,7 @@ import { BackIcon, SignOutIcon } from "@/components/icons";
 import { AppShell } from "@/components/shell/app-shell";
 import { buttonSecondary } from "@/components/ui";
 import { getSessionUser } from "@/lib/auth";
-import { getCategoryCounts } from "@/lib/recipes/data";
+import { getBookCounts } from "@/lib/recipes/data";
 import { DeleteAccount } from "./delete-account";
 
 export const metadata: Metadata = { title: "Your account · Recipe Saver" };
@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Your account · Recipe Saver" };
 export default async function AccountPage() {
   const user = await getSessionUser();
   if (!user) redirect("/sign-in?next=/account");
-  const counts = await getCategoryCounts();
+  const counts = (await getBookCounts()).counts;
 
   return (
     <AppShell counts={counts}>

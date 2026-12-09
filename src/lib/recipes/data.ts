@@ -2,10 +2,9 @@ import "server-only";
 import { getCurrentUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { countCategories, countTags, type CategoryCounts, type NewRecipe, type Recipe, type TagCount } from "./book";
+import type { MovedRecipe } from "./move";
 import { isCategory, type Section } from "./types";
 
-export type { Recipe, NewRecipe, CategoryCounts } from "./book";
-export { countCategories } from "./book";
 
 type Row = {
   id: string;
@@ -37,8 +36,24 @@ function fromRow(row: Row): Recipe {
   };
 }
 
-// Every function checks the signed-in user first. Row level security in the
-// database also limits each user to their own rows.
+function toRow(recipe: NewRecipe) {
+  return {
+    source_url: recipe.sourceUrl,
+    title: recipe.title,
+    photo_url: recipe.photoUrl,
+    ingredients: recipe.ingredients,
+    steps: recipe.steps,
+    category: recipe.category,
+    tags: recipe.tags,
+    note: recipe.note,
+    incomplete: recipe.incomplete,
+  };
+}
+
+const isRecipeId = (id: string) => /^[0-9a-f-]{36}$/i.test(id);
+
+// Row level security limits each user to their own rows; checking the user
+// first turns a signed-out request into a sign-in redirect, not an error.
 export async function listRecipes(): Promise<Recipe[]> {
   await getCurrentUser();
   const supabase = await createClient();
@@ -50,59 +65,35 @@ export async function listRecipes(): Promise<Recipe[]> {
   return (data as Row[]).map(fromRow);
 }
 
-export async function getTagCounts(): Promise<TagCount[]> {
-  await getCurrentUser();
-  const supabase = await createClient();
-  const { data, error } = await supabase.from("recipes").select("tags");
-  if (error) throw new Error(`Couldn't load tags: ${error.message}`);
-  return countTags((data as { tags: string[] }[]).map((row) => row.tags ?? []));
-}
-
 export async function insertRecipe(recipe: NewRecipe): Promise<void> {
   const user = await getCurrentUser();
   const supabase = await createClient();
-  const { error } = await supabase.from("recipes").insert({
-    user_id: user.id,
-    source_url: recipe.sourceUrl,
-    title: recipe.title,
-    photo_url: recipe.photoUrl,
-    ingredients: recipe.ingredients,
-    steps: recipe.steps,
-    category: recipe.category,
-    tags: recipe.tags,
-    note: recipe.note,
-    incomplete: recipe.incomplete,
-  });
+  const { error } = await supabase.from("recipes").insert({ user_id: user.id, ...toRow(recipe) });
   if (error) throw new Error(`Couldn't save the recipe: ${error.message}`);
 }
 
 // Used when a guest's recipes move into their new account. Keeps when each
-// recipe was first saved, so the book stays in the same order.
-export async function insertRecipes(recipes: (NewRecipe & { createdAt: string })[]): Promise<void> {
+// recipe was first saved, so the book stays in the same order, and skips any
+// already moved, so retrying after a lost response can't duplicate them.
+export async function insertMovedRecipes(recipes: MovedRecipe[]): Promise<void> {
   if (recipes.length === 0) return;
   const user = await getCurrentUser();
   const supabase = await createClient();
-  const { error } = await supabase.from("recipes").insert(
+  const { error } = await supabase.from("recipes").upsert(
     recipes.map((recipe) => ({
       user_id: user.id,
-      source_url: recipe.sourceUrl,
-      title: recipe.title,
-      photo_url: recipe.photoUrl,
-      ingredients: recipe.ingredients,
-      steps: recipe.steps,
-      category: recipe.category,
-      tags: recipe.tags,
-      note: recipe.note,
-      incomplete: recipe.incomplete,
+      ...toRow(recipe),
+      guest_id: recipe.guestId,
       created_at: recipe.createdAt,
     })),
+    { onConflict: "user_id,guest_id", ignoreDuplicates: true },
   );
   if (error) throw new Error(`Couldn't move the recipes: ${error.message}`);
 }
 
 export async function getRecipe(id: string): Promise<Recipe | null> {
   await getCurrentUser();
-  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  if (!isRecipeId(id)) return null;
   const supabase = await createClient();
   const { data, error } = await supabase.from("recipes").select("*").eq("id", id).maybeSingle();
   if (error) throw new Error(`Couldn't load the recipe: ${error.message}`);
@@ -111,39 +102,30 @@ export async function getRecipe(id: string): Promise<Recipe | null> {
 
 export async function updateRecipe(id: string, recipe: NewRecipe): Promise<void> {
   await getCurrentUser();
+  if (!isRecipeId(id)) throw new Error("That recipe doesn't exist any more.");
   const supabase = await createClient();
-  const { error, count } = await supabase
-    .from("recipes")
-    .update(
-      {
-        source_url: recipe.sourceUrl,
-        title: recipe.title,
-        photo_url: recipe.photoUrl,
-        ingredients: recipe.ingredients,
-        steps: recipe.steps,
-        category: recipe.category,
-        tags: recipe.tags,
-        note: recipe.note,
-        incomplete: recipe.incomplete,
-      },
-      { count: "exact" },
-    )
-    .eq("id", id);
+  const { error, count } = await supabase.from("recipes").update(toRow(recipe), { count: "exact" }).eq("id", id);
   if (error) throw new Error(`Couldn't save your changes: ${error.message}`);
   if (count === 0) throw new Error("That recipe doesn't exist any more.");
 }
 
 export async function deleteRecipe(id: string): Promise<void> {
   await getCurrentUser();
+  if (!isRecipeId(id)) return;
   const supabase = await createClient();
   const { error } = await supabase.from("recipes").delete().eq("id", id);
   if (error) throw new Error(`Couldn't delete the recipe: ${error.message}`);
 }
 
-export async function getCategoryCounts(): Promise<CategoryCounts> {
+// What the sidebar and the tag suggestions need, in one query.
+export async function getBookCounts(): Promise<{ counts: CategoryCounts; tagCounts: TagCount[] }> {
   await getCurrentUser();
   const supabase = await createClient();
-  const { data, error } = await supabase.from("recipes").select("category");
-  if (error) throw new Error(`Couldn't load your categories: ${error.message}`);
-  return countCategories((data ?? []).map((r) => (isCategory(r.category) ? r.category : "Other")));
+  const { data, error } = await supabase.from("recipes").select("category, tags");
+  if (error) throw new Error(`Couldn't load your book: ${error.message}`);
+  const rows = data as { category: string; tags: string[] | null }[];
+  return {
+    counts: countCategories(rows.map((r) => (isCategory(r.category) ? r.category : "Other"))),
+    tagCounts: countTags(rows.map((r) => r.tags ?? [])),
+  };
 }

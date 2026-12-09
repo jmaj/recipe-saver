@@ -3,7 +3,7 @@ import { AlertIcon, BackIcon, EditIcon, ExternalIcon, PotIcon } from "@/componen
 import { buttonPrimary, buttonSecondary, sectionTitle } from "@/components/ui";
 import type { Recipe } from "@/lib/recipes/book";
 import { hostOf } from "@/lib/recipes/host";
-import { countItems, type Section } from "@/lib/recipes/types";
+import { countItems, type Section, stepStarts } from "@/lib/recipes/types";
 
 // The recipe card page's content, the same for guests and accounts.
 export function RecipeDetail({ recipe }: { recipe: Recipe }) {
@@ -158,8 +158,7 @@ function IngredientList({ sections }: { sections: Section[] }) {
 }
 
 function StepList({ sections }: { sections: Section[] }) {
-  // Step numbers carry on across headings.
-  const first = sections.map((_, i) => 1 + countItems(sections.slice(0, i)));
+  const first = stepStarts(sections);
   return (
     <div className="flex flex-col gap-6">
       {sections.map((s, i) => (

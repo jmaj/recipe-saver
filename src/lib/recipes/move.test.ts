@@ -19,8 +19,8 @@ const good = {
 describe("cleanMovedRecipes", () => {
   it("rebuilds each recipe with the save form's rules", () => {
     const [moved] = cleanMovedRecipes([good], now);
-    expect(moved.id).toBe(good.id);
-    expect(moved.recipe).toMatchObject({
+    expect(moved.guestId).toBe(good.id);
+    expect(moved).toMatchObject({
       title: "Soup",
       photoUrl: null, // only web links are kept
       ingredients: [{ section: null, items: ["water", "salt"] }],
@@ -29,7 +29,7 @@ describe("cleanMovedRecipes", () => {
       incomplete: false,
       createdAt: "2026-12-01T10:00:00.000Z",
     });
-    expect(moved.recipe.tags).toEqual(["quick"]);
+    expect(moved.tags).toEqual(["quick"]);
   });
 
   it("drops recipes without a usable link and rejects non-lists", () => {
@@ -40,12 +40,12 @@ describe("cleanMovedRecipes", () => {
 
   it("works out 'incomplete' itself instead of trusting the browser", () => {
     const [moved] = cleanMovedRecipes([{ ...good, steps: [], incomplete: false }], now);
-    expect(moved.recipe.incomplete).toBe(true);
+    expect(moved.incomplete).toBe(true);
   });
 
   it("doesn't accept a save date in the future", () => {
     const [moved] = cleanMovedRecipes([{ ...good, createdAt: "2099-01-01T00:00:00Z" }], now);
-    expect(moved.recipe.createdAt).toBe(now.toISOString());
+    expect(moved.createdAt).toBe(now.toISOString());
   });
 
   it("takes at most one batch per request", () => {

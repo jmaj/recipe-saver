@@ -1,4 +1,4 @@
-// "Stay signed in until 30 days without use" (roadmap story 1).
+// Stay signed in until 30 days without use.
 // Supabase's own inactivity timeout is a paid feature, so the app keeps the
 // last time you used it in a cookie and signs you out when it's too old.
 
@@ -10,6 +10,10 @@ const TOUCH_EVERY_MS = 60 * 60 * 1000;
 export const LAST_SEEN_MAX_AGE_S = 400 * 24 * 60 * 60;
 
 export type Activity = "fresh" | "touch" | "expired";
+
+export function lastSeenCookie(secure: boolean) {
+  return { httpOnly: true, sameSite: "lax", secure, path: "/", maxAge: LAST_SEEN_MAX_AGE_S } as const;
+}
 
 // What to do with a signed-in visit, given the stored value and the time now.
 // A missing or unreadable value counts as "just used" rather than signing you

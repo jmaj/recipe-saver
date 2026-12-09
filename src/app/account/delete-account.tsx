@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { AlertIcon } from "@/components/icons";
-import { buttonSecondary } from "@/components/ui";
+import { buttonDanger, buttonDangerOutline, buttonSecondary } from "@/components/ui";
 import { deleteAccount } from "./actions";
 
 export function DeleteAccount({ recipeCount }: { recipeCount: number }) {
@@ -34,7 +34,7 @@ export function DeleteAccount({ recipeCount }: { recipeCount: number }) {
                 if (result?.error) setError(result.error);
               })
             }
-            className="inline-flex h-11 items-center rounded-lg bg-danger px-4 text-[15px] font-semibold text-on-ink hover:opacity-90 disabled:opacity-60"
+            className={buttonDanger}
           >
             {pending ? "Deleting…" : "Yes, delete everything"}
           </button>
@@ -46,7 +46,7 @@ export function DeleteAccount({ recipeCount }: { recipeCount: number }) {
         <button
           type="button"
           onClick={() => setConfirming(true)}
-          className="inline-flex h-11 w-fit items-center rounded-lg border border-danger/40 px-4 text-[15px] font-semibold text-danger hover:bg-danger/5"
+          className={buttonDangerOutline}
         >
           Delete my account
         </button>

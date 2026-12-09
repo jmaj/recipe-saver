@@ -1,4 +1,4 @@
-import { makeTags } from "./parse";
+import { makeTags } from "./tags";
 import { isCategory, type Category, type Section } from "./types";
 
 // Checks what the save form sends. The form runs in the browser, so nothing

@@ -1,24 +1,24 @@
 "use client";
 
+import type { TagCount } from "@/lib/recipes/book";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { CategoryChips } from "@/components/category-chips";
 import { BackIcon } from "@/components/icons";
 import { SectionList } from "@/components/section-list";
 import { TagEditor } from "@/components/tag-editor";
-import { buttonGhost, buttonPrimary, buttonSecondary, field, label } from "@/components/ui";
+import { buttonDanger, buttonDangerOutline, buttonGhost, buttonPrimary, buttonSecondary, field, label } from "@/components/ui";
 import { countItems } from "@/lib/recipes/types";
 import type { Editable } from "@/lib/recipes/editable";
 import { textToSections } from "@/lib/recipes/validate";
 import { useRecipeActions } from "@/components/recipe-actions";
-
 
 export function EditForm({
   recipe,
   tagCounts,
 }: {
   recipe: Editable;
-  tagCounts: { tag: string; count: number }[];
+  tagCounts: TagCount[];
 }) {
   const [category, setCategory] = useState(recipe.category);
   const [tags, setTags] = useState(recipe.tags);
@@ -85,7 +85,7 @@ export function EditForm({
               type="button"
               disabled={pending}
               onClick={() => startTransition(() => actions.remove(recipe.id))}
-              className="inline-flex h-11 items-center rounded-lg bg-danger px-4 text-[15px] font-semibold text-on-ink hover:opacity-90 disabled:opacity-60"
+              className={buttonDanger}
             >
               Yes, delete it
             </button>
@@ -97,7 +97,7 @@ export function EditForm({
           <button
             type="button"
             onClick={() => setConfirmDelete(true)}
-            className="inline-flex h-11 w-fit items-center rounded-lg border border-danger/40 px-4 text-[15px] font-semibold text-danger hover:bg-danger/5"
+            className={buttonDangerOutline}
           >
             Delete recipe
           </button>

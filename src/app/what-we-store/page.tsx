@@ -4,8 +4,7 @@ import { BackIcon } from "@/components/icons";
 
 export const metadata: Metadata = { title: "What we store · Recipe Saver" };
 
-// Story 13. The wording is the founder's to approve: keep it matching what the
-// app really does, and update it whenever that changes.
+// A promise to visitors: keep it matching what the app really does.
 export default function WhatWeStorePage() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-4 pt-3 pb-16 lg:pt-10">

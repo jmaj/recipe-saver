@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 
-// Story 12: each visitor can read up to 30 recipe pages an hour (the number
+// Each visitor can read up to 30 recipe pages an hour (the number
 // lives in the database function, supabase/migrations/0002_page_read_limit.sql).
 // Visitors are told apart by a salted hash of their IP address; the address
 // itself is never stored. The salt is a secret only the server knows, so the

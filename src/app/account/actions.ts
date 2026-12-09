@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
+import { clearActivityClock } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 
 // Deletes the signed-in account and, with it, every recipe in it. The database
@@ -16,5 +17,6 @@ export async function deleteAccount(): Promise<{ error: string }> {
   }
   // The session ended with the account; this clears its cookies on this device.
   await supabase.auth.signOut({ scope: "local" });
+  await clearActivityClock();
   redirect("/?account-deleted=1");
 }
