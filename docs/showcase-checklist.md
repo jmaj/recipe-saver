@@ -11,7 +11,10 @@ Everything here is a founder step: agents don't have, and must never get, the li
   1. `0001_recipes.sql`: the recipes table and its "own recipes only" rules
   2. `0002_page_read_limit.sql`: the fair-use counter (30 reads an hour)
   3. `0003_delete_my_account.sql`: "Delete my account"
-- [ ] Check: Database, then Functions, lists `allow_page_read` and `delete_my_account`. Table Editor lists `recipes` and `page_reads`.
+  4. `0004_hardening.sql`: database-side limits, and safe retries when guest recipes move
+- [ ] Check: Database, then Functions, lists `allow_page_read`, `delete_my_account` and `limit_recipes_per_user`. Table Editor lists `recipes` (with a `guest_id` column) and `page_reads`.
+- [ ] Run `notify pgrst, 'reload schema';` so the API sees the new column straight away.
+- [ ] Before running anything, check the address bar shows the live project's ID, not the test one.
 - [ ] Authentication, sign-in settings: turn **on** "Allow new users to sign up" and turn **off** "Confirm email". (With confirmation on, sign-up stops with "Creating accounts isn't working right now".)
 
 ## 2. Point the `staging` site at the live database (Vercel)
