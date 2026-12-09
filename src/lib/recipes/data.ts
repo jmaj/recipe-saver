@@ -1,23 +1,11 @@
 import "server-only";
 import { getCurrentUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { CATEGORIES, isCategory, type Category, type Section } from "./types";
+import { countCategories, countTags, type CategoryCounts, type NewRecipe, type Recipe, type TagCount } from "./book";
+import { isCategory, type Section } from "./types";
 
-export type Recipe = {
-  id: string;
-  sourceUrl: string;
-  title: string | null;
-  photoUrl: string | null;
-  ingredients: Section[];
-  steps: Section[];
-  category: Category;
-  tags: string[];
-  note: string | null;
-  incomplete: boolean;
-  createdAt: string;
-};
-
-export type NewRecipe = Omit<Recipe, "id" | "createdAt">;
+export type { Recipe, NewRecipe, CategoryCounts } from "./book";
+export { countCategories } from "./book";
 
 type Row = {
   id: string;
@@ -62,18 +50,12 @@ export async function listRecipes(): Promise<Recipe[]> {
   return (data as Row[]).map(fromRow);
 }
 
-export async function getTagCounts(): Promise<{ tag: string; count: number }[]> {
+export async function getTagCounts(): Promise<TagCount[]> {
   await getCurrentUser();
   const supabase = await createClient();
   const { data, error } = await supabase.from("recipes").select("tags");
   if (error) throw new Error(`Couldn't load tags: ${error.message}`);
-  const counts = new Map<string, number>();
-  for (const row of data as { tags: string[] }[]) {
-    for (const tag of row.tags ?? []) counts.set(tag, (counts.get(tag) ?? 0) + 1);
-  }
-  return [...counts]
-    .map(([tag, count]) => ({ tag, count }))
-    .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+  return countTags((data as { tags: string[] }[]).map((row) => row.tags ?? []));
 }
 
 export async function insertRecipe(recipe: NewRecipe): Promise<void> {
@@ -134,18 +116,10 @@ export async function deleteRecipe(id: string): Promise<void> {
   if (error) throw new Error(`Couldn't delete the recipe: ${error.message}`);
 }
 
-export type CategoryCounts = { total: number; byCategory: Record<Category, number> };
-
 export async function getCategoryCounts(): Promise<CategoryCounts> {
   await getCurrentUser();
   const supabase = await createClient();
   const { data, error } = await supabase.from("recipes").select("category");
   if (error) throw new Error(`Couldn't load your categories: ${error.message}`);
   return countCategories((data ?? []).map((r) => (isCategory(r.category) ? r.category : "Other")));
-}
-
-export function countCategories(categories: Category[]): CategoryCounts {
-  const byCategory = Object.fromEntries(CATEGORIES.map((c) => [c, 0])) as Record<Category, number>;
-  for (const c of categories) byCategory[c] += 1;
-  return { total: categories.length, byCategory };
 }

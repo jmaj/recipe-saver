@@ -1,8 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import { signOut } from "@/app/sign-in/actions";
 import { BookIcon, PlusIcon, SignOutIcon } from "@/components/icons";
+import { useRecipeActions } from "@/components/recipe-actions";
 import { buttonPrimary } from "@/components/ui";
-import type { CategoryCounts } from "@/lib/recipes/data";
+import type { CategoryCounts } from "@/lib/recipes/book";
 import { CATEGORIES, type Category } from "@/lib/recipes/types";
 
 // Desktop gets a sidebar with the book's categories; phones get the main area only,
@@ -17,6 +20,7 @@ export function AppShell({
   active?: Category | null;
   children: React.ReactNode;
 }) {
+  const { guest } = useRecipeActions();
   return (
     <div className="flex min-h-dvh flex-1">
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-subtle lg:flex">
@@ -46,14 +50,26 @@ export function AppShell({
             ))}
           </ul>
         </nav>
-        <form action={signOut} className="border-t border-line p-3">
-          <button
-            type="submit"
-            className="flex h-10 w-full items-center gap-2.5 rounded-lg px-2 text-sm font-medium text-text-2 hover:bg-canvas hover:text-ink"
-          >
-            <SignOutIcon className="size-[18px]" /> Sign out
-          </button>
-        </form>
+        {guest ? (
+          <div className="flex flex-col gap-1 border-t border-line p-3">
+            <p className="px-2 pb-1 text-xs text-muted">Saved on this device only.</p>
+            <Link
+              href="/sign-in"
+              className="flex h-10 w-full items-center gap-2.5 rounded-lg px-2 text-sm font-medium text-text-2 hover:bg-canvas hover:text-ink"
+            >
+              <SignOutIcon className="size-[18px] rotate-180" /> Sign in
+            </Link>
+          </div>
+        ) : (
+          <form action={signOut} className="border-t border-line p-3">
+            <button
+              type="submit"
+              className="flex h-10 w-full items-center gap-2.5 rounded-lg px-2 text-sm font-medium text-text-2 hover:bg-canvas hover:text-ink"
+            >
+              <SignOutIcon className="size-[18px]" /> Sign out
+            </button>
+          </form>
+        )}
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">{children}</div>
     </div>

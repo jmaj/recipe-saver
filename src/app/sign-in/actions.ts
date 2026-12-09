@@ -34,5 +34,6 @@ function safeNext(value: FormDataEntryValue | null): string {
 export async function signOut() {
   const supabase = await createClient();
   await supabase.auth.signOut();
-  redirect("/sign-in");
+  // Back to this device's guest book.
+  redirect("/");
 }
