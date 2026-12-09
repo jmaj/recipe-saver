@@ -4,6 +4,8 @@ Save any recipe from the web as a clean card: ingredients, steps, a category and
 
 **Try it:** https://recipe-saver-git-staging-jmaj-projects.vercel.app
 
+<img src="docs/demo.gif" alt="Saving, finding and cooking from a recipe in Recipe Saver" width="300">
+
 ## Why this exists
 
 I'm a product manager. After building two apps hands-on with AI, the interesting question stopped being "can AI write code?" and became "can it work like a product team?"
