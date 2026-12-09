@@ -145,7 +145,7 @@ export function CookView({
                           >
                             {isTicked ? <CheckIcon className="size-5" /> : null}
                           </span>
-                          <span className={isTicked ? "text-faint line-through decoration-faint" : ""}>{item}</span>
+                          <span className={isTicked ? "text-muted line-through decoration-muted" : ""}>{item}</span>
                         </label>
                       </li>
                     );

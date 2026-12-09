@@ -63,7 +63,7 @@ Replaces the first direction (cream, paprika and serif titles). The flows above 
 | ink | #0F172A | #F1F5F9 | text, the main button (hover #1E293B) |
 | text-2 | #475569 | #CBD5E1 | secondary text |
 | muted | #64748B | #94A3B8 | hints, counts (4.8:1 on white) |
-| faint | #94A3B8 | #64748B | ticked ingredients only |
+| faint | #94A3B8 | #64748B | decorative only (dots, dividers), never text |
 | line | #E2E8F0 | #1F2937 | 1px borders and dividers |
 | accent | #2563EB | #60A5FA | selected, links, focus, current step |
 | accent-soft | #EFF6FF | #172554 | current step background |
@@ -75,7 +75,7 @@ Replaces the first direction (cream, paprika and serif titles). The flows above 
 - **Spacing.** 8px grid (4px for tight pairs). Page margin 16px on phones, 32px on desktop.
 - **Shape.** Cards 12px corners with a 1px line and a soft lift on hover; inputs and buttons 8px; chips fully round. Touch targets at least 44px.
 - **Focus.** 2px rings in ink (inputs) or accent (chips, links), always visible on keyboard use.
-- **Known trade-off.** Ticked ingredients use faint grey (about 2.6:1), below the 4.5:1 guideline, on purpose: they're done and should recede. The strike-through keeps them readable.
+- **Ticked ingredients** use muted grey with a strike-through (4.8:1), so they recede but stay readable at the stove.
 
 **Layout**
 

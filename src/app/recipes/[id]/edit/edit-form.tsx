@@ -174,7 +174,7 @@ function ListEditor({ name, initial, rows, noun, spaced = false }: { name: strin
         onChange={(e) => setText(e.target.value)}
         rows={rows}
         spellCheck
-        className={`${field} py-3 font-mono text-[14px] leading-[1.7] ${preview ? "hidden" : ""}`}
+        className={`${field} py-3 text-[15px] leading-[1.7] ${preview ? "hidden" : ""}`}
       />
       {preview ? (
         <div className="min-h-32 rounded-lg border border-line bg-subtle p-4">
