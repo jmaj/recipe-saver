@@ -33,7 +33,7 @@ export async function fetchRecipePage(address: string): Promise<PageResult> {
         continue;
       }
       if (!response.ok) {
-        return { ok: false, reason: `The site answered with an error (${response.status}).` };
+        return { ok: false, reason: errorReason(response.status) };
       }
       const type = response.headers.get("content-type") ?? "";
       if (type && !type.includes("html")) {
@@ -67,6 +67,15 @@ async function readLimited(response: Response): Promise<string> {
     }
   }
   return text + decoder.decode();
+}
+
+// What a failed answer means for the person saving. Sites that block apps
+// (often only from cloud servers like ours) are common and not our fault.
+export function errorReason(status: number): string {
+  if (status === 401 || status === 403 || status === 429) return "This site doesn't let apps read its recipes.";
+  if (status === 404 || status === 410) return "That page doesn't exist any more.";
+  if (status >= 500) return "The site is having trouble right now.";
+  return `The site answered with an error (${status}).`;
 }
 
 async function isPublicWebAddress(url: URL): Promise<boolean> {
