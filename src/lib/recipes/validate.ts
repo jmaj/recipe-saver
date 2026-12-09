@@ -62,3 +62,29 @@ export function readText(value: unknown, max: number): string | null {
   const text = value.trim().slice(0, max);
   return text || null;
 }
+
+// The edit form shows each list as plain text: one item per line, and a line
+// starting with "#" begins a new heading, like "# For the sauce".
+export function sectionsToText(sections: Section[]): string {
+  return sections
+    .map((s) => [s.section ? `# ${s.section}` : null, ...s.items].filter(Boolean).join("\n"))
+    .join("\n\n");
+}
+
+export function textToSections(text: unknown): Section[] {
+  if (typeof text !== "string") return [];
+  const sections: Section[] = [];
+  let current: Section = { section: null, items: [] };
+  for (const raw of text.split("\n").slice(0, 500)) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith("#")) {
+      if (current.items.length > 0 || current.section) sections.push(current);
+      current = { section: line.replace(/^#+\s*/, "").slice(0, 120) || null, items: [] };
+    } else {
+      current.items.push(line.replace(/^([-*•]|\d+[.)])\s+/, "").slice(0, 1000));
+    }
+  }
+  if (current.items.length > 0) sections.push(current);
+  return readSections(sections.filter((s) => s.items.length > 0));
+}

@@ -5,11 +5,12 @@ import { signIn, type SignInState } from "./actions";
 
 const initialState: SignInState = { error: null, email: "" };
 
-export function SignInForm() {
+export function SignInForm({ next }: { next: string }) {
   const [state, formAction, pending] = useActionState(signIn, initialState);
 
   return (
     <form action={formAction} className="flex flex-col gap-4">
+      <input type="hidden" name="next" value={next} />
       <label className="flex flex-col gap-1.5 text-sm font-medium">
         Email
         <input

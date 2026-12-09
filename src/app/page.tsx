@@ -1,14 +1,15 @@
 import Link from "next/link";
-import { RecipeRow } from "@/components/recipe-row";
 import { getCurrentUser } from "@/lib/auth";
 import { listRecipes } from "@/lib/recipes/data";
 import { isCategory } from "@/lib/recipes/types";
+import { BookList } from "./book-list";
 import { signOut } from "./sign-in/actions";
 
 export default async function BookPage({ searchParams }: PageProps<"/">) {
   await getCurrentUser();
   const [recipes, params] = await Promise.all([listRecipes(), searchParams]);
   const saved = typeof params.saved === "string" && isCategory(params.saved) ? params.saved : null;
+  const deleted = params.deleted === "1";
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 px-4 pt-6 pb-28">
@@ -32,19 +33,19 @@ export default async function BookPage({ searchParams }: PageProps<"/">) {
         </p>
       ) : null}
 
+      {deleted ? (
+        <p role="status" className="rounded-xl bg-accent-soft px-4 py-3 text-[15px]">
+          Recipe deleted.
+        </p>
+      ) : null}
+
       {recipes.length === 0 ? (
         <div className="flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface p-8 text-center">
           <h2 className="font-serif text-xl">Your book is empty</h2>
           <p className="text-muted">Paste a recipe link, or share a page to Recipe Saver from Chrome.</p>
         </div>
       ) : (
-        <ul className="flex flex-col gap-2.5">
-          {recipes.map((recipe) => (
-            <li key={recipe.id}>
-              <RecipeRow recipe={recipe} />
-            </li>
-          ))}
-        </ul>
+        <BookList recipes={recipes} />
       )}
 
       <div className="fixed inset-x-0 bottom-0 px-4 pb-4">

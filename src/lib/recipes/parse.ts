@@ -100,6 +100,9 @@ export function clean(value: string | null | undefined): string {
   return decodeEntities(value.replace(/<[^>]*>/g, " "))
     .replace(/\s+/g, " ")
     .replace(/\s+([.,;:!?)])/g, "$1")
+    // Some sites wrap notes twice or start them with a comma: "((or x))", "(, minced)".
+    .replace(/\(\s*\(([^()]*)\)\s*\)/g, "($1)")
+    .replace(/\(\s*[,;]\s*/g, "(")
     .trim();
 }
 
