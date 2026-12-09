@@ -45,3 +45,4 @@ next-env.d.ts
 /docs/kickoff.md
 /docs/findings.md
 /.claude/settings.local.json
+/.claude/launch.json
