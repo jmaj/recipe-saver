@@ -1,33 +1,55 @@
 # Recipe Saver
 
-Paste or share a recipe link and get a clean recipe card: ingredients, steps, a category and tags, with a cooking view that keeps the screen awake. Use it without an account (recipes stay in your browser) or create one to keep them on any device.
+Save any recipe from the web as a clean card: ingredients, steps, a category and tags, without the life story and the pop-ups. Paste a link, or share a page from your phone, and it's in your book.
 
-This project is a showcase. It was planned, built, reviewed and tested by Claude Code agents working to the rules in [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md), with a person approving each pull request. [docs/decisions.md](docs/decisions.md) records why things are the way they are.
+**Try it:** https://recipe-saver-git-staging-jmaj-projects.vercel.app
+
+## Why this exists
+
+I'm a product manager. After building two apps hands-on with AI, the interesting question stopped being "can AI write code?" and became "can it work like a product team?"
+
+So I wrote down how I run product: how ideas get scoped, how designs get challenged, what "done" means, when to stop and ask. That became a playbook for a small team of AI agents (a lead, a designer, QA and a challenger whose job is to poke holes) that can run on a server and build apps on their own.
+
+Recipe Saver is the first thing that team shipped. Every feature went through a pull request, every pull request was reviewed by a person, and the reasoning lives in [docs/decisions.md](docs/decisions.md). The code is the output; the process is the product.
+
+## Using it
+
+1. **Save a recipe.** Paste a recipe link. On Android, add the site to your home screen and Recipe Saver shows up in Chrome's Share menu. It reads the page and shows you a card to check. If a site can't be read, you can still save the link and fill it in later.
+2. **Find it again.** Browse by category or search by title and tag.
+3. **Cook from it.** "Start cooking" gives you adjustable text, tick-off ingredients, and a screen that stays awake.
+4. **Keep it or not.** No account needed: recipes stay in your browser. Create an account to keep them on any device; your saved recipes come with you. You can delete the account, and everything in it, at any time.
+
+Fair use: each visitor can read 30 recipe pages an hour. [What we store](https://recipe-saver-git-staging-jmaj-projects.vercel.app/what-we-store) explains the rest in plain words.
 
 ## How it works
 
-- **Reading a recipe:** the server fetches the page (only public addresses; every redirect is checked) and reads the schema.org `Recipe` JSON-LD most recipe sites publish. Anything it can't find is left for you to fill in, never made up. Each visitor can read 30 pages an hour.
-- **Guests:** recipes live in `localStorage`. Saving, editing and deleting go through the same validation as accounts.
-- **Accounts:** Supabase Auth and Postgres, with row-level security so each person can only reach their own recipes. Creating an account moves the guest recipes in; deleting it removes everything.
-
-Stack: Next.js (App Router, server actions), React, TypeScript, Tailwind CSS, Supabase, Vitest, Vercel.
+- **Reading recipes:** most recipe sites publish structured `Recipe` data for search engines. The server fetches the page (public addresses only, every redirect checked) and reads that. Nothing is made up; missing parts are flagged for you to fill in.
+- **Guests and accounts:** guests use `localStorage`; accounts use Supabase with row-level security, so people can only ever reach their own recipes. The same validation runs either way.
+- **Stack:** Next.js, React, TypeScript, Tailwind CSS, Supabase, Vitest, Vercel. Free tiers throughout.
 
 | Where | What |
 | --- | --- |
 | `src/app` | Pages and server actions |
 | `src/lib/recipes` | Fetching, parsing, validation, storage |
-| `supabase/migrations` | Database tables, policies and functions, run in order |
+| `supabase/migrations` | Tables, security policies and functions, run in order |
 | `docs` | Vision, roadmap, decisions, test results |
+| `AGENTS.md`, `.claude/agents` | The rules and roles the agents work by |
 
-## Run it
+## Run it locally
 
-1. Create a free Supabase project and run each file in `supabase/migrations` in its SQL editor, in order. Under Authentication, turn off "Confirm email".
-2. Copy `.env.example` to `.env.local` and fill it in.
-3. Then:
+You'll need Node.js 20+ and a free [Supabase](https://supabase.com) project.
+
+1. In Supabase's SQL editor, run each file in `supabase/migrations` in order. Under Authentication, turn off "Confirm email".
+2. Copy `.env.example` to `.env.local` and add your project's URL and publishable key.
+3. Install and start:
 
 ```bash
 npm install
 npm run dev
 ```
 
-`npm run check` runs lint, type checks, tests and a build.
+Open http://localhost:3000. `npm run check` runs lint, type checks, tests and a build.
+
+## License
+
+[MIT](LICENSE)
