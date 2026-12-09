@@ -32,10 +32,10 @@ The app becomes a public showcase. Anyone can use it without an account, and can
     - *Done means:* after deleting, I land in an empty guest book, signing in with that email fails, and the recipes are gone from the database.
 12. **Fair use on reading pages.** Each visitor can read up to 30 pages an hour. Past that, the app says to try again later, and can still save the link as an incomplete card.
     - *Done means:* the 31st read in an hour gets the message, not an error, and the link can still be saved. Nothing is lost.
-13. **What we store.** A short page, linked from "Create an account" and the menu, saying what's kept and where. The founder approves the wording before it ships.
+13. **What we store.** A short page, linked from "Create an account" and the menu, saying what's kept and where. The Planner approves the wording before it ships.
     - *Done means:* the page is reachable from sign-up and the menu, and its wording matches what the app really does.
 
-**Founder steps, before story 10 can be tested** (agents can't do these):
+**Planner steps, before story 10 can be tested** (agents can't do these):
 - In the `recipe-saver-live` Supabase project: run the SQL files in supabase/migrations/ in order, turn on sign-ups, and turn off "Confirm email".
 - In Vercel: give the `staging` branch the live project's address and publishable key, so the showcase uses `recipe-saver-live`. Pull request previews keep the test keys (not confirmed: that the free plan allows settings per branch).
 - Add one new secret in Vercel for the reading limit (its name comes with the build).

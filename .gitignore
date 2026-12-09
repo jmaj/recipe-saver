@@ -41,7 +41,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# kept on the founder's computer only (public repo)
+# kept on the Planner's computer only (public repo)
 /playbook.md
 /docs/kickoff.md
 /docs/findings.md
