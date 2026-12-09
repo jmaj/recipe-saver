@@ -10,3 +10,9 @@ Next.js 16 starters turn on Cache Components, which prerenders shared parts of p
 
 ## 2026-12-08: Database changes as SQL files
 Database changes live in supabase/migrations/, numbered, and are never edited after they've run. The founder runs them in the Supabase SQL editor: test project first, live project only after approval.
+
+## 2026-12-09: Reading recipe pages on the server, with address checks
+The importer fetches the page from our server, since browsers block reading other sites. The address comes from the user, so each request and redirect is checked: only public http(s) addresses on normal ports, never private or internal ones. One known gap: a site's DNS could change between the check and the fetch. That's acceptable for a one-person app; revisit if others ever get accounts.
+
+## 2026-12-09: Photos are linked, not copied
+Cards store the photo's address on the recipe site and show it from there (`<img>`, not Next.js image optimisation, which would copy it through our server). If the site moves the photo, the card shows "No photo".
