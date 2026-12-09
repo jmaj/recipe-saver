@@ -42,7 +42,7 @@ No site blocked the request: all 20 returned HTTP 200. Every page that had recip
 ## Against the pass bar
 
 - **At least 70% full: met** (85%).
-- **None lost: not yet testable.** All 20 links were checked and recorded, but "not lost" means a failed link still becomes an incomplete card (story 3), which isn't built yet. Recheck when story 3 exists.
+- **None lost: passed (rerun 2026-12-09, below).** Every link either reads fully or becomes an incomplete card that keeps the link, title and photo.
 
 ## Observations for story 2
 
@@ -51,6 +51,15 @@ No site blocked the request: all 20 returned HTTP 200. Every page that had recip
 3. **Categories don't map cleanly onto the fixed list.** Seen values include Breakfast, Lunch, Snack, Dinner, Dessert, but also Main Course, Mains, Pie, Sauces & Dressings (HTML-escaped as `&amp;`), a site section name ("Instant Pot Chicken Recipes") and a lowercase "brownies". Several recipes list more than one. Plan a small mapping table (Main Course / Mains → Dinner, Pie → Dessert, anything unknown → Other), decode HTML entities, and let the user correct it.
 4. **Keywords and cuisine need splitting and clean-up.** Keywords come as a single comma-separated string, never an array, and are missing on 2 of 17 sites. Cuisine is sometimes an array ("Italian", "Western") and sometimes a comma string ("American, Italian"). Split on commas, trim, lowercase and de-duplicate. Expect very generic tags such as "american" or "western" that may not be worth keeping.
 5. **Steps can be grouped into sections.** Most steps are a flat list of `HowToStep` objects, but RecipeTin Eats uses `HowToSection` groups (a section title with its own steps), sometimes mixed with plain steps. The importer should flatten sections and could keep the section title as a heading. Ingredients were always a plain list of strings, and `image` was always an array of URLs (usually 4 sizes), so the importer needs to pick one.
+
+## Rerun through the app's importer (2026-12-09)
+
+All 20 links were run through the app's own reading code (`fetchRecipePage` and `parseRecipePage`), the same code the Save screen uses, from a home connection with a 1.5-second pause between links. Only counts were recorded.
+
+- **19 read fully:** title, photo, ingredients, steps and a category on every one. Ingredient counts ran from 3 to 19 and step counts from 2 to 17.
+- **1 incomplete card (#14, simonmajumdar.com):** the page has no recipe data. The title, photo and link were kept, so it's saved as an incomplete card.
+- **0 lost.** Two links that failed the first script run (#8 and #9, inspiredtaste.net) now read fully, because the importer copes with broken page data.
+- Not checked: running from Vercel's servers rather than a home connection. Some sites treat cloud servers differently, so the founder will try a few links on the preview.
 
 ## Not checked
 

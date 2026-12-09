@@ -93,7 +93,7 @@ export function EditForm({
               type="button"
               disabled={pending}
               onClick={() => startTransition(() => removeRecipe(recipe.id))}
-              className="inline-flex h-11 items-center rounded-lg bg-danger px-4 text-[15px] font-semibold text-white hover:opacity-90 disabled:opacity-60"
+              className="inline-flex h-11 items-center rounded-lg bg-danger px-4 text-[15px] font-semibold text-on-ink hover:opacity-90 disabled:opacity-60"
             >
               Yes, delete it
             </button>
@@ -160,7 +160,7 @@ function ListEditor({ name, initial, rows, noun, spaced = false }: { name: strin
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setPreview(mode === "Preview")}
-                className={`h-9 rounded-md px-3 text-sm font-medium ${selected ? "bg-ink text-on-ink" : "text-text-2 hover:text-ink"}`}
+                className={`h-11 rounded-md px-3.5 text-sm font-medium lg:h-9 ${selected ? "bg-ink text-on-ink" : "text-text-2 hover:text-ink"}`}
               >
                 {mode}
               </button>

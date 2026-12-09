@@ -4,7 +4,7 @@
 A private recipe book on the web. Paste or share a recipe link, and Recipe Saver reads the page and turns it into a recipe card. The card has a title, a photo, ingredients, steps, a meal category, tags and a link back to the original. You find recipes later by searching, by category or by tag, and you cook from a view made for the kitchen.
 
 ## Who it's for
-The founder, on an Android phone, while browsing recipe sites. One person, one book.
+The founder, on an Android phone, while browsing recipe sites. One person, one book. Phone first; a desktop layout for browsing and planning comes second, and desktop-only extras wait until the phone flow is proven at the stove.
 
 ## The problem
 "I found a recipe I liked, and then I forgot about it." Bookmarks and open tabs don't solve that. A recipe should take a tap or two to save and be easy to find again.
@@ -24,7 +24,7 @@ The founder, on an Android phone, while browsing recipe sites. One person, one b
 - Not a separate Android app. It's a website you can install to the home screen.
 
 ## What's unknown
-- Whether Android's Share menu can send links to an installed website. This gets checked early in milestone 1.
+- ~~Whether Android's Share menu can send links to an installed website.~~ Answered 2026-12-09: yes. The founder installed the preview build on an Android phone and shared a recipe from Chrome to it.
 - How many recipe sites can be read. This will be tested on 20 to 30 real links the founder supplies.
 - Which free hosting, database and sign-in to use. This is decided at setup.
 - Which free AI provider, if any, suits milestone 2, and what happens when a free tier hits its limit.

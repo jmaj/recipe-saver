@@ -104,7 +104,7 @@ export function BookView({
 
         {flash ? (
           <p role="status" className="flex items-center gap-2 rounded-lg border border-line bg-good-soft px-3.5 py-2.5 text-sm font-medium text-ink">
-            <span className="flex size-5 items-center justify-center rounded-full bg-good text-white">
+            <span className="flex size-5 items-center justify-center rounded-full bg-good text-on-good">
               <CheckIcon className="size-3.5" />
             </span>
             {flash.kind === "saved" ? <>Saved to {flash.category}</> : <>Recipe deleted</>}
@@ -172,7 +172,9 @@ function NoMatches({ query, active, onClear }: { query: string; active: Category
         {query ? <>Nothing matches &ldquo;{query}&rdquo;</> : <>Nothing in {active} yet</>}
       </h2>
       <p className="max-w-sm text-text-2">
-        Search looks at titles and tags{active ? ` in ${active}` : ""}. Try a shorter word.
+        {query
+          ? `Search looks at titles and tags${active ? ` in ${active}` : ""}. Try a shorter word.`
+          : `Recipes you save as ${active} will show up here.`}
       </p>
       <div className="mt-2 flex gap-2">
         {query ? (
@@ -182,7 +184,7 @@ function NoMatches({ query, active, onClear }: { query: string; active: Category
         ) : null}
         {active ? (
           <Link href="/" className={buttonSecondary}>
-            Search all recipes
+            {query ? "Search all recipes" : "See all recipes"}
           </Link>
         ) : null}
       </div>
