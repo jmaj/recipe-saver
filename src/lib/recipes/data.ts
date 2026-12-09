@@ -76,6 +76,30 @@ export async function insertRecipe(recipe: NewRecipe): Promise<void> {
   if (error) throw new Error(`Couldn't save the recipe: ${error.message}`);
 }
 
+// Used when a guest's recipes move into their new account. Keeps when each
+// recipe was first saved, so the book stays in the same order.
+export async function insertRecipes(recipes: (NewRecipe & { createdAt: string })[]): Promise<void> {
+  if (recipes.length === 0) return;
+  const user = await getCurrentUser();
+  const supabase = await createClient();
+  const { error } = await supabase.from("recipes").insert(
+    recipes.map((recipe) => ({
+      user_id: user.id,
+      source_url: recipe.sourceUrl,
+      title: recipe.title,
+      photo_url: recipe.photoUrl,
+      ingredients: recipe.ingredients,
+      steps: recipe.steps,
+      category: recipe.category,
+      tags: recipe.tags,
+      note: recipe.note,
+      incomplete: recipe.incomplete,
+      created_at: recipe.createdAt,
+    })),
+  );
+  if (error) throw new Error(`Couldn't move the recipes: ${error.message}`);
+}
+
 export async function getRecipe(id: string): Promise<Recipe | null> {
   await getCurrentUser();
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;

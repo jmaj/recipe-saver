@@ -25,6 +25,17 @@ export default async function SignInPage({ searchParams }: PageProps<"/sign-in">
           ) : null}
           <SignInForm next={typeof next === "string" ? next : "/"} />
         </div>
+        <p className="text-center text-sm text-muted">
+          New here?{" "}
+          <Link href="/create-account" className="inline-flex min-h-11 items-center font-semibold text-text-2 underline-offset-4 hover:underline">
+            Create an account
+          </Link>{" "}
+          or{" "}
+          <Link href="/" className="inline-flex min-h-11 items-center font-semibold text-text-2 underline-offset-4 hover:underline">
+            use it without one
+          </Link>
+          .
+        </p>
         <Link href="/what-we-store" className="mx-auto inline-flex min-h-11 items-center text-sm text-muted underline-offset-4 hover:underline">
           What we store
         </Link>
