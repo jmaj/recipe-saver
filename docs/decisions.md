@@ -22,3 +22,11 @@ Supabase's own inactivity timeout needs the paid Pro plan, so the founder chose 
 
 ## 2026-12-09: AI tags moved from milestone 2 to the backlog
 There is no AI provider that is free and will stay free, and the budget is zero. The importer already takes the category and tags from the page's own data and suggests existing tags while typing, so the gap is small. Revisit if a lasting free option appears; sending page text to any provider still needs the founder's approval.
+
+## 2026-12-09: Open to guests, with optional accounts
+The project is a showcase, so the sign-in wall goes. Guests keep recipes in their own browser's storage; an account is optional and moves those recipes to the database.
+- **Accounts:** email and password, with email confirmation off. Supabase's free email service only sends to the project's own team, so confirmation emails couldn't reach visitors. Trade-off: a forgotten password can't be reset.
+- **Strangers' data lives in `recipe-saver-live`.** `recipe-saver-test` stays for agents, so agents never see visitors' data.
+- **Deleting an account** runs a database function that deletes only the signed-in user; their recipes go with it (the table already deletes them with the user). No admin key is needed in the app.
+- **Reading pages is capped at 30 an hour per visitor**, since the reader is now open to anyone. Visitors are told apart by a scrambled (hashed, salted) form of their IP address, never the address itself, and those records are deleted after an hour.
+- **How it's built:** the pages read recipes through one recipe store with two backends, the browser for guests and the existing server code for accounts, so every screen works the same for both.
