@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AlertIcon, PhotoIcon } from "@/components/icons";
-import type { Recipe } from "@/lib/recipes/data";
+import type { Recipe } from "@/lib/recipes/book";
 import { hostOf } from "@/lib/recipes/host";
 
 const VISIBLE_TAGS = 2;

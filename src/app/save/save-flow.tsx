@@ -11,7 +11,8 @@ import { buttonGhost, buttonPrimary, buttonSecondary, field, label } from "@/com
 import { hostOf } from "@/lib/recipes/host";
 import { extractUrl } from "@/lib/recipes/link";
 import { countItems, type Category, type RecipeDraft } from "@/lib/recipes/types";
-import { readRecipe, saveRecipe } from "./actions";
+import { useRecipeActions } from "@/components/recipe-actions";
+import { readRecipe } from "./actions";
 
 type Stage =
   | { name: "enter"; error?: string }
@@ -276,6 +277,7 @@ function CheckAndSave({
   const [category, setCategory] = useState<Category>(draft.category);
   const [tags, setTags] = useState(draft.tags);
   const [pending, startTransition] = useTransition();
+  const { saveNew } = useRecipeActions();
   const ingredientCount = countItems(draft.ingredients);
   const stepCount = countItems(draft.steps);
 
@@ -283,7 +285,7 @@ function CheckAndSave({
     <DialogPanel title="Check and save" footer={<SaveBar label={pending ? "Saving…" : `Save to ${category}`} pending={pending} />}>
       <form
         id="save-form"
-        action={(formData) => startTransition(() => saveRecipe(formData))}
+        action={(formData) => startTransition(() => saveNew(formData))}
         className="flex flex-col gap-6"
       >
         {draft.incomplete ? (
@@ -340,6 +342,7 @@ function IncompleteCard({ draft, reason }: { draft: RecipeDraft; reason: string 
   const [title, setTitle] = useState(draft.title ?? "");
   const [category, setCategory] = useState<Category>(draft.category);
   const [pending, startTransition] = useTransition();
+  const { saveNew } = useRecipeActions();
 
   return (
     <DialogPanel
@@ -348,7 +351,7 @@ function IncompleteCard({ draft, reason }: { draft: RecipeDraft; reason: string 
     >
       <form
         id="save-form"
-        action={(formData) => startTransition(() => saveRecipe(formData))}
+        action={(formData) => startTransition(() => saveNew(formData))}
         className="flex flex-col gap-6"
       >
         <div className="flex gap-3 rounded-lg border border-warn-line bg-warn-soft p-3.5 text-sm text-warn">

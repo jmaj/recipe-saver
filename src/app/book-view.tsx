@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { signOut } from "@/app/sign-in/actions";
 import { CheckIcon, PlusIcon, SearchIcon, SignOutIcon } from "@/components/icons";
+import { useRecipeActions } from "@/components/recipe-actions";
 import { RecipeCard } from "@/components/recipe-card";
 import { buttonPrimary, buttonSecondary } from "@/components/ui";
-import type { CategoryCounts, Recipe } from "@/lib/recipes/data";
+import type { CategoryCounts, Recipe } from "@/lib/recipes/book";
 import { CATEGORIES, type Category } from "@/lib/recipes/types";
 
 export type Flash = { kind: "saved"; category: Category } | { kind: "deleted" } | null;
@@ -26,6 +27,7 @@ export function BookView({
   flash?: Flash;
 }) {
   const [query, setQuery] = useState("");
+  const { guest } = useRecipeActions();
   const searchRef = useRef<HTMLInputElement>(null);
 
   // "/" or Ctrl/⌘K jumps to search on a keyboard.
@@ -59,11 +61,17 @@ export function BookView({
             {inCategory.length} {inCategory.length === 1 ? "recipe" : "recipes"}
           </p>
         </div>
-        <form action={signOut}>
-          <button type="submit" aria-label="Sign out" className="flex size-11 items-center justify-center rounded-lg text-text-2 hover:bg-subtle">
-            <SignOutIcon />
-          </button>
-        </form>
+        {guest ? (
+          <Link href="/sign-in" className="flex h-11 items-center rounded-lg px-3 text-sm font-semibold text-text-2 hover:bg-subtle">
+            Sign in
+          </Link>
+        ) : (
+          <form action={signOut}>
+            <button type="submit" aria-label="Sign out" className="flex size-11 items-center justify-center rounded-lg text-text-2 hover:bg-subtle">
+              <SignOutIcon />
+            </button>
+          </form>
+        )}
       </header>
 
       {/* Search bar: sticky on both sizes */}
@@ -111,8 +119,14 @@ export function BookView({
           </p>
         ) : null}
 
+        {guest && recipes.length > 0 ? (
+          <p className="text-sm text-muted lg:hidden">
+            Saved on this device only. Clearing your browser&apos;s data removes them.
+          </p>
+        ) : null}
+
         {recipes.length === 0 ? (
-          <EmptyBook />
+          <EmptyBook guest={guest} />
         ) : shown.length === 0 ? (
           <NoMatches query={query} active={active} onClear={() => setQuery("")} />
         ) : (
@@ -151,13 +165,18 @@ function Chip({ href, selected, label, count }: { href: string; selected: boolea
   );
 }
 
-function EmptyBook() {
+function EmptyBook({ guest }: { guest: boolean }) {
   return (
     <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-line-strong px-6 py-14 text-center">
-      <h2 className="text-xl font-semibold">Your book is empty</h2>
+      <h2 className="text-xl font-semibold">{guest ? "Start your recipe book" : "Your book is empty"}</h2>
       <p className="max-w-sm text-text-2">
         Paste a recipe link, or share a recipe page to Recipe Saver from Chrome on your phone.
       </p>
+      {guest ? (
+        <p className="max-w-sm text-sm text-muted">
+          No account needed. Recipes are saved on this device, so clearing your browser&apos;s data removes them.
+        </p>
+      ) : null}
       <Link href="/save" className={`${buttonPrimary} mt-2`}>
         <PlusIcon className="size-[18px]" /> Save your first recipe
       </Link>

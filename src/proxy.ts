@@ -3,8 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { checkActivity, LAST_SEEN_COOKIE, LAST_SEEN_MAX_AGE_S } from "@/lib/auth/activity";
 
-// Refreshes the Supabase session on each request and sends signed-out
-// visitors to the sign-in page. This is an early check only: pages and
+// Refreshes the Supabase session on each request and applies the 30-day rule.
+// Guests are let through: their book lives in their own browser. Pages and
 // actions still check the user themselves (src/lib/auth.ts).
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -45,14 +45,6 @@ export async function proxy(request: NextRequest) {
     return redirect;
   }
 
-  if (!signedIn && !onSignIn) {
-    const signInUrl = request.nextUrl.clone();
-    signInUrl.pathname = "/sign-in";
-    signInUrl.search = "";
-    const destination = request.nextUrl.pathname + request.nextUrl.search;
-    if (destination !== "/") signInUrl.searchParams.set("next", destination);
-    return withCookies(NextResponse.redirect(signInUrl), response, cacheHeaders);
-  }
   if (signedIn && onSignIn) {
     const home = request.nextUrl.clone();
     home.pathname = "/";

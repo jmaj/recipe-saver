@@ -7,20 +7,11 @@ import { BackIcon } from "@/components/icons";
 import { SectionList } from "@/components/section-list";
 import { TagEditor } from "@/components/tag-editor";
 import { buttonGhost, buttonPrimary, buttonSecondary, field, label } from "@/components/ui";
-import { countItems, type Category } from "@/lib/recipes/types";
+import { countItems } from "@/lib/recipes/types";
+import type { Editable } from "@/lib/recipes/editable";
 import { textToSections } from "@/lib/recipes/validate";
-import { removeRecipe, saveChanges } from "../actions";
+import { useRecipeActions } from "@/components/recipe-actions";
 
-type Editable = {
-  id: string;
-  title: string;
-  sourceUrl: string;
-  category: Category;
-  tags: string[];
-  note: string;
-  ingredients: string;
-  steps: string;
-};
 
 export function EditForm({
   recipe,
@@ -33,6 +24,7 @@ export function EditForm({
   const [tags, setTags] = useState(recipe.tags);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [pending, startTransition] = useTransition();
+  const actions = useRecipeActions();
   const cardHref = `/recipes/${recipe.id}`;
 
   return (
@@ -46,7 +38,7 @@ export function EditForm({
 
       <form
         id="edit"
-        action={(formData) => startTransition(() => saveChanges(recipe.id, formData))}
+        action={(formData) => startTransition(() => actions.saveChanges(recipe.id, formData))}
         className="flex flex-col gap-10"
       >
         <Group title="Basics">
@@ -92,7 +84,7 @@ export function EditForm({
             <button
               type="button"
               disabled={pending}
-              onClick={() => startTransition(() => removeRecipe(recipe.id))}
+              onClick={() => startTransition(() => actions.remove(recipe.id))}
               className="inline-flex h-11 items-center rounded-lg bg-danger px-4 text-[15px] font-semibold text-on-ink hover:opacity-90 disabled:opacity-60"
             >
               Yes, delete it

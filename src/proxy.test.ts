@@ -54,10 +54,16 @@ describe("proxy: 30 days without use", () => {
     expect(response.cookies.get(LAST_SEEN_COOKIE)).toBeUndefined();
   });
 
-  it("still sends signed-out visitors to sign in, with no note", async () => {
+  it("lets guests in without sending them to sign in", async () => {
     auth.signedIn = false;
     const response = await visit("/recipes/abc");
-    expect(response.headers.get("location")).toBe("https://recipes.test/sign-in?next=%2Frecipes%2Fabc");
+    expect(response.headers.get("location")).toBeNull();
+    expect(response.cookies.get(LAST_SEEN_COOKIE)).toBeUndefined();
     expect(auth.signOut).not.toHaveBeenCalled();
+  });
+
+  it("sends a signed-in visitor away from the sign-in page", async () => {
+    const response = await visit("/sign-in", Date.now());
+    expect(response.headers.get("location")).toBe("https://recipes.test/");
   });
 });
