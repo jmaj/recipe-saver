@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BookIcon } from "@/components/icons";
 import { SignInForm } from "./sign-in-form";
 
@@ -24,6 +25,9 @@ export default async function SignInPage({ searchParams }: PageProps<"/sign-in">
           ) : null}
           <SignInForm next={typeof next === "string" ? next : "/"} />
         </div>
+        <Link href="/what-we-store" className="mx-auto inline-flex min-h-11 items-center text-sm text-muted underline-offset-4 hover:underline">
+          What we store
+        </Link>
       </div>
     </main>
   );

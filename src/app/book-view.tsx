@@ -147,6 +147,11 @@ export function BookView({
       >
         <PlusIcon /> Save a recipe
       </Link>
+      <footer className="px-4 pt-10 text-center lg:hidden">
+        <Link href="/what-we-store" className="inline-flex min-h-11 items-center text-sm text-muted underline-offset-4 hover:underline">
+          What we store
+        </Link>
+      </footer>
     </main>
   );
 }

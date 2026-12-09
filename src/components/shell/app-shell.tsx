@@ -50,6 +50,9 @@ export function AppShell({
             ))}
           </ul>
         </nav>
+        <Link href="/what-we-store" className="mx-3 mb-2 flex h-9 items-center rounded-lg px-2 text-sm text-muted hover:bg-canvas hover:text-ink">
+          What we store
+        </Link>
         {guest ? (
           <div className="flex flex-col gap-1 border-t border-line p-3">
             <p className="px-2 pb-1 text-xs text-muted">Saved on this device only.</p>
