@@ -65,7 +65,7 @@ Blocks live in different places, so set each one up separately:
 - [x] **You:** a deliberately broken change fails the checks and can't merge. Proven 2026-12-08: pull request #2 failed "check" and the merge was blocked. Pull request #1 showed checks passing and a Vercel preview link
 - [ ] **You:** you can undo a release on the practice site (not tested: skipped by the founder on 2026-12-08. Method when needed: "Revert" on the merged pull request, then merge the revert)
 
-**Going live: not needed (2026-12-09).** The project is a showcase; nothing is launched to real users.
+**Going live: not needed (2026-12-09).** The project is a showcase; nothing is launched to real users. Opening the `staging` site to visitors is in docs/showcase-checklist.md.
 
 **Decided 2026-12-08: option A for pull requests.** Claude in GitHub pushes a branch and posts a "Create PR" link instead of opening pull requests itself (by design). The founder taps the link, so the founder authors every pull request. GitHub doesn't let an author approve their own pull request, so `main` needs no approval. The founder's merge click is the go-live approval. This holds only while the founder is the only person with write access and agents are blocked from merging. Revisit if QA approval or a second person is added.
 
