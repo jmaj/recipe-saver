@@ -2,7 +2,7 @@ import { BookIcon } from "@/components/icons";
 import { SignInForm } from "./sign-in-form";
 
 export default async function SignInPage({ searchParams }: PageProps<"/sign-in">) {
-  const { next } = await searchParams;
+  const { next, away } = await searchParams;
   return (
     <main className="flex flex-1 items-center justify-center bg-subtle px-4 py-12">
       <div className="flex w-full max-w-[400px] flex-col gap-6">
@@ -17,6 +17,11 @@ export default async function SignInPage({ searchParams }: PageProps<"/sign-in">
             <h1 className="text-2xl font-bold">Sign in</h1>
             <p className="text-text-2">to your recipe book.</p>
           </div>
+          {away ? (
+            <p role="status" className="rounded-lg border border-line bg-subtle px-3.5 py-3 text-sm text-text-2">
+              You were signed out after 30 days away. Your recipes are all still here.
+            </p>
+          ) : null}
           <SignInForm next={typeof next === "string" ? next : "/"} />
         </div>
       </div>

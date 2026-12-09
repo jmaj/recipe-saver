@@ -16,3 +16,6 @@ The importer fetches the page from our server, since browsers block reading othe
 
 ## 2026-12-09: Photos are linked, not copied
 Cards store the photo's address on the recipe site and show it from there (`<img>`, not Next.js image optimisation, which would copy it through our server). If the site moves the photo, the card shows "No photo".
+
+## 2026-12-09: 30 days without use signs you out, built into the app
+Supabase's own inactivity timeout needs the paid Pro plan, so the founder chose a free version built into the app. The proxy keeps the time you last used the app in a cookie (`rs-last-seen`, updated at most once an hour). A visit more than 30 days after the last one ends that device's session (`signOut` with scope `local`, which also cancels it in Supabase) and shows "You were signed out after 30 days away" on the sign-in page. Other devices stay signed in. A missing cookie starts the clock instead of signing you out, so nobody is signed out the day this ships. Known limit: the cookie lives in your browser, so someone holding the unlocked phone could keep it fresh; the rule is about idle sessions, not a stolen phone.
