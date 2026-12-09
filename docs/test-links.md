@@ -1,6 +1,6 @@
 # Real-link test: recipe links
 
-Supplied by the founder for milestone 1, story 8. Results go in docs/import-test.md.
+Supplied by the Planner for milestone 1, story 8. Results go in docs/import-test.md.
 
 1. https://sallysbakingaddiction.com/buttermilk-pancakes-recipe/
 2. https://sallysbakingaddiction.com/brioche-french-toast/

@@ -33,7 +33,7 @@ jobs:
           fetch-depth: 1
       - uses: anthropics/claude-code-action@v1
         with:
-          # The founder's Max subscription token. No live keys are given to this workflow.
+          # The Planner's Max subscription token. No live keys are given to this workflow.
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           base_branch: staging
           additional_permissions: |

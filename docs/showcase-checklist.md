@@ -2,7 +2,7 @@
 
 How to open the `staging` site to visitors. Visitors' accounts and recipes go into `recipe-saver-live`; `recipe-saver-test` stays for agents and pull request previews, so agents never see visitors' data.
 
-Everything here is a founder step: agents don't have, and must never get, the live project's keys. Nothing here costs money; every service stays on its free plan.
+Everything here is a Planner step: agents don't have, and must never get, the live project's keys. Nothing here costs money; every service stays on its free plan.
 
 **Done means:** in a private browser window that has never signed in to Vercel, the showcase address opens the app (not a Vercel sign-in page). A visitor can save a recipe as a guest, create an account (their recipes move in), and delete it.
 

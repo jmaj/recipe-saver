@@ -9,7 +9,7 @@ Next.js 16 starters turn on Cache Components, which prerenders shared parts of p
 `src/proxy.ts` refreshes the session on every request and sends signed-out visitors to /sign-in. Pages and server actions still check the user themselves through `getCurrentUser()` in src/lib/auth.ts, which verifies the token with `getClaims()`. Row level security in the database is the final guard: each user can only read or change their own recipes.
 
 ## 2026-12-08: Database changes as SQL files
-Database changes live in supabase/migrations/, numbered, and are never edited after they've run. The founder runs them in the Supabase SQL editor: test project first, live project only after approval.
+Database changes live in supabase/migrations/, numbered, and are never edited after they've run. The Planner runs them in the Supabase SQL editor: test project first, live project only after approval.
 
 ## 2026-12-09: Reading recipe pages on the server, with address checks
 The importer fetches the page from our server, since browsers block reading other sites. The address comes from the user, so each request and redirect is checked: only public http(s) addresses on normal ports, never private or internal ones. One known gap: a site's DNS could change between the check and the fetch. That's acceptable for a one-person app; revisit if others ever get accounts.
@@ -18,10 +18,10 @@ The importer fetches the page from our server, since browsers block reading othe
 Cards store the photo's address on the recipe site and show it from there (`<img>`, not Next.js image optimisation, which would copy it through our server). If the site moves the photo, the card shows "No photo".
 
 ## 2026-12-09: 30 days without use signs you out, built into the app
-Supabase's own inactivity timeout needs the paid Pro plan, so the founder chose a free version built into the app. The proxy keeps the time you last used the app in a cookie (`rs-last-seen`, updated at most once an hour). A visit more than 30 days after the last one ends that device's session (`signOut` with scope `local`, which also cancels it in Supabase) and shows "You were signed out after 30 days away" on the sign-in page. Other devices stay signed in. A missing cookie starts the clock instead of signing you out, so nobody is signed out the day this ships. Known limit: the cookie lives in your browser, so someone holding the unlocked phone could keep it fresh; the rule is about idle sessions, not a stolen phone.
+Supabase's own inactivity timeout needs the paid Pro plan, so the Planner chose a free version built into the app. The proxy keeps the time you last used the app in a cookie (`rs-last-seen`, updated at most once an hour). A visit more than 30 days after the last one ends that device's session (`signOut` with scope `local`, which also cancels it in Supabase) and shows "You were signed out after 30 days away" on the sign-in page. Other devices stay signed in. A missing cookie starts the clock instead of signing you out, so nobody is signed out the day this ships. Known limit: the cookie lives in your browser, so someone holding the unlocked phone could keep it fresh; the rule is about idle sessions, not a stolen phone.
 
 ## 2026-12-09: AI tags moved from milestone 2 to the backlog
-There is no AI provider that is free and will stay free, and the budget is zero. The importer already takes the category and tags from the page's own data and suggests existing tags while typing, so the gap is small. Revisit if a lasting free option appears; sending page text to any provider still needs the founder's approval.
+There is no AI provider that is free and will stay free, and the budget is zero. The importer already takes the category and tags from the page's own data and suggests existing tags while typing, so the gap is small. Revisit if a lasting free option appears; sending page text to any provider still needs the Planner's approval.
 
 ## 2026-12-09: Open to guests, with optional accounts
 The project is a showcase, so the sign-in wall goes. Guests keep recipes in their own browser's storage; an account is optional and moves those recipes to the database.

@@ -59,7 +59,7 @@ All 20 links were run through the app's own reading code (`fetchRecipePage` and 
 - **19 read fully:** title, photo, ingredients, steps and a category on every one. Ingredient counts ran from 3 to 19 and step counts from 2 to 17.
 - **1 incomplete card (#14, simonmajumdar.com):** the page has no recipe data. The title, photo and link were kept, so it's saved as an incomplete card.
 - **0 lost.** Two links that failed the first script run (#8 and #9, inspiredtaste.net) now read fully, because the importer copes with broken page data.
-- Not checked: running from Vercel's servers rather than a home connection. Some sites treat cloud servers differently, so the founder will try a few links on the preview.
+- Not checked: running from Vercel's servers rather than a home connection. Some sites treat cloud servers differently, so the Planner will try a few links on the preview.
 
 ## Not checked
 

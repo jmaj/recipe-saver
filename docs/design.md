@@ -52,7 +52,7 @@ Every tool piles planning, shopping or sharing on top of saving. None says what 
 
 Replaces the first direction (cream, paprika and serif titles). The flows above don't change; the look and the desktop layout do.
 
-**The feel.** Bright and exact, like a well-made tool: white surfaces, food photos doing the colour work, thin lines instead of shadows, and one dark button per screen so the next step is obvious. We borrow qualities from products the founder likes (warm photo-led browsing, precise type and spacing, a real desktop app shell), not their layouts or branding.
+**The feel.** Bright and exact, like a well-made tool: white surfaces, food photos doing the colour work, thin lines instead of shadows, and one dark button per screen so the next step is obvious. We borrow qualities from products the Planner likes (warm photo-led browsing, precise type and spacing, a real desktop app shell), not their layouts or branding.
 
 **Tokens**
 
@@ -82,7 +82,7 @@ Replaces the first direction (cream, paprika and serif titles). The flows above 
 - **Phone (390 to 430px).** One column. The book is a feed of photo cards (4:3 photo, title, category, two tags and "+N"). The main action is a floating round button bottom right.
 - **Desktop (1024px and up).** An app shell: a 240px sidebar (brand, "Save a recipe", categories with counts, sign out) and a wide main area. The book is a 3 or 4 column photo grid with search on top ("/" or ⌘K focuses it). Saving opens as a 640px dialog over the book. The card is two columns (photo and ingredients on the left, steps on the right). The cooking view is full screen.
 
-## Decisions (founder, 2026-12-08)
+## Decisions (Planner, 2026-12-08)
 
 1. **After saving:** land in the book with the new card on top and a short "Saved to Dinner" line.
 2. **Book layout:** a list, with the photo kept as a thumbnail on each row. *Replaced 2026-12-09: the refresh moves to photo cards (feed on phones, grid on desktop).*
