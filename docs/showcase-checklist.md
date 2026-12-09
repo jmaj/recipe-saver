@@ -40,4 +40,9 @@ Everything here is a founder step: agents don't have, and must never get, the li
 - Settings, then Domains: add a free `*.vercel.app` name (for example `recipe-saver-showcase.vercel.app`, if it's free to take) and set its Git branch to `staging`. Not confirmed: which names are available.
 
 ## Results
-_Not run yet._
+**2026-12-09, on the showcase address:**
+- Opened with no login: the app loads, not a Vercel sign-in page.
+- As a guest, a real recipe was read and saved with ingredients and steps.
+- Creating an account moved it in ("Moved 1 recipe to your account"), into the live project.
+- Deleting the account worked; the test account is gone.
+- **Open:** pull request previews were found to use the live project too, through the general Preview values. Fix: point the Preview values (all branches) at `recipe-saver-test`, keep the `staging`-only values on live, then check a preview's sign-in cookie names the test project.
