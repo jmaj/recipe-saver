@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-export type SignInState = { error: string | null };
+export type SignInState = { error: string | null; email: string };
 
 export async function signIn(
   _previous: SignInState,
@@ -12,14 +12,14 @@ export async function signIn(
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   if (!email || !password) {
-    return { error: "Enter your email and password." };
+    return { error: "Enter your email and password.", email };
   }
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) {
     // Same message for every failure, so it doesn't reveal which accounts exist.
-    return { error: "That email and password don't match." };
+    return { error: "That email and password don't match.", email };
   }
   redirect("/");
 }

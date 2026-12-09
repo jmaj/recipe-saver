@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { signIn, type SignInState } from "./actions";
 
-const initialState: SignInState = { error: null };
+const initialState: SignInState = { error: null, email: "" };
 
 export function SignInForm() {
   const [state, formAction, pending] = useActionState(signIn, initialState);
@@ -16,6 +16,9 @@ export function SignInForm() {
           name="email"
           type="email"
           autoComplete="email"
+          // React resets the form after each attempt; keep what was typed.
+          key={state.email}
+          defaultValue={state.email}
           required
           className="h-12 rounded-xl border border-line bg-surface px-3.5 text-base font-normal"
         />
