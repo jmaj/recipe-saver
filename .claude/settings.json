@@ -10,7 +10,9 @@
       "Bash(supabase db reset:*)",
       "Edit(./.github/workflows/**)",
       "Edit(./.claude/settings.json)",
-      "Edit(./.claude/agents/**)"
+      "Edit(./.claude/agents/**)",
+      "Bash(gh pr merge:*)",
+      "Bash(gh api */merge:*)"
     ]
   }
 }

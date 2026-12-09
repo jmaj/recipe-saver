@@ -3,7 +3,7 @@
 ## Product
 A private recipe book on the web, used by one person on an Android phone. Paste or share a recipe link, and it reads the page and makes a card: title, linked photo, ingredients, steps, a category from a fixed list, tags and a link back. What matters most: saving takes a tap or two, no recipe gets lost, search stays clean, it works at the stove, and it costs nothing. Details: docs/vision.md
 
-## The founder
+## The Planner
 - I own the product and the decisions. You own how it is built.
 - Use plain language. Explain risks to users, money or future choices.
 - Ask questions together, numbered, each with a recommendation.
@@ -36,10 +36,12 @@ Plain names, short functions. Comments say why, not what.
 Never commit directly to production or staging. `main` is production; `staging` is the practice site.
 Work goes on a branch from `staging`, then a pull request into `staging` (squash merge) after the checks
 and QA pass. `staging` goes to `main` by merge commit. Anything you may want to undo alone gets its own
-pull request. Only the founder merges to production. Risky database changes wait for the founder.
+pull request. Only the Planner merges to production.
+Claude in GitHub doesn't open pull requests: it pushes a branch and posts a "Create PR" link, and the
+Planner opens the pull request. Never merge a pull request yourself, into any branch. Risky database changes wait for the Planner.
 
 ## Secrets
-Never read, print or commit real values. The founder adds them.
+Never read, print or commit real values. The Planner adds them.
 
 ## Where things live
 | What | Where |
@@ -47,9 +49,9 @@ Never read, print or commit real values. The founder adds them.
 | Vision, roadmap | docs/vision.md, docs/roadmap.md |
 | Setup steps and what's been proven | docs/setup-checklist.md |
 | Role files | .claude/agents/ |
-| Checks and the Claude workflow | .github/workflows/ (founder-owned: propose changes, don't make them) |
+| Checks and the Claude workflow | .github/workflows/ (Planner-owned: propose changes, don't make them) |
 | App code | src/ (Next.js) |
-| Database and sign-in | Supabase: `recipe-saver-test` for agents and previews; `recipe-saver-live` for the founder only |
+| Database and sign-in | Supabase: `recipe-saver-test` for agents and previews; `recipe-saver-live` for visitors on the public site |
 | Hosting | Vercel: `main` is live, every pull request gets a preview link |
 
 Add docs/decisions.md, docs/design.md, docs/copy.md, docs/test-plan.md and docs/handoff.md when there is something to put in them.

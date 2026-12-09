@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
+/* Tokens from docs/design.md (refresh, 2026-12-09). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --canvas: #ffffff;
+  --subtle: #f8fafc;
+  --ink: #0f172a;
+  --ink-hover: #1e293b;
+  --on-ink: #ffffff;
+  --text-2: #475569;
+  --muted: #64748b;
+  --faint: #94a3b8;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --good: #059669;
+  --good-soft: #ecfdf5;
+  --on-good: #ffffff;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --warn-line: #fcd34d;
+  --danger: #e11d48;
+  --lift: 0 4px 12px rgb(15 23 42 / 0.06);
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --canvas: #0b1120;
+    --subtle: #111827;
+    --ink: #f1f5f9;
+    --ink-hover: #e2e8f0;
+    --on-ink: #0b1120;
+    --text-2: #cbd5e1;
+    --muted: #94a3b8;
+    --faint: #64748b;
+    --line: #1f2937;
+    --line-strong: #334155;
+    --accent: #60a5fa;
+    --accent-soft: #172554;
+    --good: #34d399;
+    --good-soft: #022c22;
+    --on-good: #022c22;
+    --warn: #fbbf24;
+    --warn-soft: #271a05;
+    --warn-line: #92400e;
+    --danger: #fb7185;
+    --lift: 0 4px 12px rgb(0 0 0 / 0.4);
+    color-scheme: dark;
   }
 }
 
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-subtle: var(--subtle);
+  --color-ink: var(--ink);
+  --color-ink-hover: var(--ink-hover);
+  --color-on-ink: var(--on-ink);
+  --color-text-2: var(--text-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-on-good: var(--on-good);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-line: var(--warn-line);
+  --color-danger: var(--danger);
+  --shadow-lift: var(--lift);
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Headings are tight; numbers line up in lists. */
+h1, h2 {
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+li, .tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 0;
 }
