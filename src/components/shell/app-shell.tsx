@@ -57,6 +57,12 @@ export function AppShell({
           <div className="flex flex-col gap-1 border-t border-line p-3">
             <p className="px-2 pb-1 text-xs text-muted">Saved on this device only.</p>
             <Link
+              href="/create-account"
+              className="flex h-10 w-full items-center gap-2.5 rounded-lg px-2 text-sm font-semibold text-ink hover:bg-canvas"
+            >
+              <PlusIcon className="size-[18px]" /> Create an account
+            </Link>
+            <Link
               href="/sign-in"
               className="flex h-10 w-full items-center gap-2.5 rounded-lg px-2 text-sm font-medium text-text-2 hover:bg-canvas hover:text-ink"
             >
@@ -64,7 +70,13 @@ export function AppShell({
             </Link>
           </div>
         ) : (
-          <form action={signOut} className="border-t border-line p-3">
+          <form action={signOut} className="flex flex-col gap-1 border-t border-line p-3">
+            <Link
+              href="/account"
+              className="flex h-10 w-full items-center gap-2.5 rounded-lg px-2 text-sm font-medium text-text-2 hover:bg-canvas hover:text-ink"
+            >
+              <BookIcon className="size-[18px]" /> Your account
+            </Link>
             <button
               type="submit"
               className="flex h-10 w-full items-center gap-2.5 rounded-lg px-2 text-sm font-medium text-text-2 hover:bg-canvas hover:text-ink"

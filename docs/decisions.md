@@ -36,3 +36,8 @@ The limit (30 reads an hour per visitor) lives in a database function, `allow_pa
 - **Secret missing on the real site:** reading is switched off and the save screen says so, so a forgotten secret is noticed instead of leaving the reader unlimited. On a developer's own computer the limit is simply off.
 - **Database can't be asked** (for example, the setup file hasn't been run yet): the read is let through and the error is logged, so a database hiccup doesn't stop everyone saving recipes.
 - Past the limit, the link can still be saved as an incomplete card, so nothing is lost.
+
+## 2026-12-09: Creating and deleting accounts
+- **Creating:** email and password, at least 8 characters. There's no password reset, because this site can't send email; the form says so. Supabase rejects addresses on reserved test domains (such as example.test), so testing needs a real-looking address.
+- **Moving guest recipes:** after the account is made, the browser sends its recipes in batches of 50. The server rebuilds each one with the save form's rules, and each batch is removed from the browser only once it's in the account, so a failure halfway loses nothing and duplicates nothing. Signing in to an existing account doesn't move anything; those recipes reappear after signing out.
+- **Deleting:** a database function (`delete_my_account`) deletes only the caller's own account, and the recipes go with it. No admin key is needed in the app.

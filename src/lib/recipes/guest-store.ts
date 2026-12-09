@@ -95,7 +95,12 @@ export function updateGuestRecipe(id: string, recipe: NewRecipe): void {
 }
 
 export function removeGuestRecipe(id: string): void {
-  write(listGuestRecipes().filter((r) => r.id !== id));
+  removeGuestRecipes([id]);
+}
+
+export function removeGuestRecipes(ids: string[]): void {
+  const gone = new Set(ids);
+  write(listGuestRecipes().filter((r) => !gone.has(r.id)));
 }
 
 // For React's useSyncExternalStore: changes from this tab and from other tabs.

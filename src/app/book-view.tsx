@@ -2,15 +2,20 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { signOut } from "@/app/sign-in/actions";
-import { CheckIcon, PlusIcon, SearchIcon, SignOutIcon } from "@/components/icons";
+import { CheckIcon, PlusIcon, SearchIcon } from "@/components/icons";
 import { useRecipeActions } from "@/components/recipe-actions";
 import { RecipeCard } from "@/components/recipe-card";
 import { buttonPrimary, buttonSecondary } from "@/components/ui";
 import type { CategoryCounts, Recipe } from "@/lib/recipes/book";
 import { CATEGORIES, type Category } from "@/lib/recipes/types";
 
-export type Flash = { kind: "saved"; category: Category } | { kind: "deleted" } | null;
+export type Flash =
+  | { kind: "saved"; category: Category }
+  | { kind: "deleted" }
+  | { kind: "moved"; count: number }
+  | { kind: "welcome" }
+  | { kind: "account-deleted" }
+  | null;
 
 // Search runs on the device: one person's book is small enough to hold in full,
 // and it keeps typing instant. The category comes from the address, so the
@@ -66,11 +71,9 @@ export function BookView({
             Sign in
           </Link>
         ) : (
-          <form action={signOut}>
-            <button type="submit" aria-label="Sign out" className="flex size-11 items-center justify-center rounded-lg text-text-2 hover:bg-subtle">
-              <SignOutIcon />
-            </button>
-          </form>
+          <Link href="/account" className="flex h-11 items-center rounded-lg px-3 text-sm font-semibold text-text-2 hover:bg-subtle">
+            Account
+          </Link>
         )}
       </header>
 
@@ -115,13 +118,17 @@ export function BookView({
             <span className="flex size-5 items-center justify-center rounded-full bg-good text-on-good">
               <CheckIcon className="size-3.5" />
             </span>
-            {flash.kind === "saved" ? <>Saved to {flash.category}</> : <>Recipe deleted</>}
+            {flashText(flash)}
           </p>
         ) : null}
 
         {guest && recipes.length > 0 ? (
           <p className="text-sm text-muted lg:hidden">
-            Saved on this device only. Clearing your browser&apos;s data removes them.
+            Saved on this device only.{" "}
+            <Link href="/create-account" className="font-medium text-text-2 underline underline-offset-4">
+              Create an account
+            </Link>{" "}
+            to keep them on any device.
           </p>
         ) : null}
 
@@ -168,6 +175,21 @@ function Chip({ href, selected, label, count }: { href: string; selected: boolea
       {label} <span className={`tabular text-xs ${selected ? "opacity-70" : "text-muted"}`}>{count}</span>
     </Link>
   );
+}
+
+function flashText(flash: NonNullable<Flash>) {
+  switch (flash.kind) {
+    case "saved":
+      return `Saved to ${flash.category}`;
+    case "deleted":
+      return "Recipe deleted";
+    case "moved":
+      return `Moved ${flash.count} ${flash.count === 1 ? "recipe" : "recipes"} to your account`;
+    case "welcome":
+      return "Your account is ready";
+    case "account-deleted":
+      return "Your account and its recipes were deleted";
+  }
 }
 
 function EmptyBook({ guest }: { guest: boolean }) {
