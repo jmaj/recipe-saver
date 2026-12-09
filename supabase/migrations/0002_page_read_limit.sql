@@ -1,4 +1,4 @@
--- Story 12: fair use on reading recipe pages.
+-- Fair use on reading recipe pages.
 -- Counts page reads per visitor so one visitor can read at most 30 an hour. A visitor is a salted hash of their IP address, made by the app;
 -- the address itself is never stored. Rows older than an hour are deleted.
 -- Adds a table and a function only; changes nothing that exists.

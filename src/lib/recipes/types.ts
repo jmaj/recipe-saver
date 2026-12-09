@@ -34,3 +34,29 @@ export type RecipeDraft = {
 export function countItems(sections: Section[]) {
   return sections.reduce((total, s) => total + s.items.length, 0);
 }
+
+// The number of each section's first step: numbering carries on across headings.
+export function stepStarts(sections: Section[]): number[] {
+  return sections.map((_, i) => 1 + countItems(sections.slice(0, i)));
+}
+
+// A card is incomplete when any of these is missing.
+export function missingParts(r: { title: string | null; ingredients: Section[]; steps: Section[] }): string[] {
+  return [!r.title && "title", r.ingredients.length === 0 && "ingredients", r.steps.length === 0 && "steps"].filter(
+    (part): part is string => Boolean(part),
+  );
+}
+
+export function emptyDraft(sourceUrl: string): RecipeDraft {
+  return {
+    sourceUrl,
+    title: null,
+    photoUrl: null,
+    ingredients: [],
+    steps: [],
+    category: "Other",
+    tags: [],
+    incomplete: true,
+    missing: ["title", "ingredients", "steps"],
+  };
+}

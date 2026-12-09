@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CheckIcon, PlusIcon, SearchIcon } from "@/components/icons";
+import { LeftoverGuestRecipes } from "@/components/move-guest-recipes";
 import { useRecipeActions } from "@/components/recipe-actions";
 import { RecipeCard } from "@/components/recipe-card";
 import { buttonPrimary, buttonSecondary } from "@/components/ui";
@@ -121,6 +122,8 @@ export function BookView({
             {flashText(flash)}
           </p>
         ) : null}
+
+        {guest ? null : <LeftoverGuestRecipes />}
 
         {guest && recipes.length > 0 ? (
           <p className="text-sm text-muted lg:hidden">

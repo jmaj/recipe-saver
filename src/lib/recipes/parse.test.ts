@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { clean, makeTags, parseRecipePage, pickCategory } from "./parse";
+import { clean, parseRecipePage, pickCategory } from "./parse";
+import { makeTags } from "./tags";
 
 // Made-up pages. No text here comes from a real recipe site.
 const page = (jsonLd: string, head = "") =>

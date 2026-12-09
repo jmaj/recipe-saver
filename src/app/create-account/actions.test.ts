@@ -4,7 +4,8 @@ vi.mock("server-only", () => ({}));
 const signUp = vi.fn();
 vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ auth: { signUp } }) }));
 vi.mock("@/lib/auth", () => ({ getCurrentUser: async () => ({ id: "u1", email: null }) }));
-vi.mock("@/lib/recipes/data", () => ({ insertRecipes: vi.fn() }));
+vi.mock("@/lib/recipes/data", () => ({ insertMovedRecipes: vi.fn() }));
+vi.mock("@/lib/auth/session", () => ({ startActivityClock: vi.fn() }));
 
 const { createAccount } = await import("./actions");
 const empty = { error: null, email: "", created: false };

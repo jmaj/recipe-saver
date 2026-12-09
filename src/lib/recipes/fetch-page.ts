@@ -1,6 +1,6 @@
 import "server-only";
 import { lookup } from "node:dns/promises";
-import { isIP } from "node:net";
+import { BlockList, isIP } from "node:net";
 
 const USER_AGENT = "RecipeSaver/0.1 (personal recipe book)";
 const TIMEOUT_MS = 12_000;
@@ -10,10 +10,6 @@ const MAX_REDIRECTS = 5;
 export type PageResult =
   | { ok: true; html: string; finalUrl: string }
   | { ok: false; reason: string };
-
-// Finds the first web address in what was pasted or shared. Android's share
-// sheet often sends "Page title https://..." rather than a bare link.
-export { extractUrl } from "./link";
 
 // Fetches a recipe page on the server. The address comes from the user, so
 // each hop is checked to stop it reaching private or internal addresses.
@@ -85,21 +81,32 @@ async function isPublicWebAddress(url: URL): Promise<boolean> {
   return addresses.length > 0 && addresses.every((address) => !isPrivateAddress(address));
 }
 
+// Only public addresses may be fetched. IPv6 is allowed only in the global
+// unicast range, which shuts out every way of embedding an IPv4 address
+// (::ffff:7f00:1, ::7f00:1, 64:ff9b::) as well as private and site-local ranges.
+const blockedV4 = new BlockList();
+for (const [network, prefix] of [
+  ["0.0.0.0", 8], ["10.0.0.0", 8], ["100.64.0.0", 10], ["127.0.0.0", 8], ["169.254.0.0", 16],
+  ["172.16.0.0", 12], ["192.0.0.0", 24], ["192.0.2.0", 24], ["192.168.0.0", 16], ["198.18.0.0", 15],
+  ["198.51.100.0", 24], ["203.0.113.0", 24], ["224.0.0.0", 3],
+] as const) {
+  blockedV4.addSubnet(network, prefix, "ipv4");
+}
+const globalV6 = new BlockList();
+globalV6.addSubnet("2000::", 3, "ipv6");
+// Inside the global range, these carry IPv4 addresses or are for documentation.
+const blockedV6 = new BlockList();
+for (const [network, prefix] of [["2001::", 32], ["2001:db8::", 32], ["2002::", 16]] as const) {
+  blockedV6.addSubnet(network, prefix, "ipv6");
+}
+
 export function isPrivateAddress(address: string): boolean {
-  if (isIP(address) === 4) {
-    const [a, b] = address.split(".").map(Number);
-    return (
-      a === 0 ||
-      a === 10 ||
-      a === 127 ||
-      (a === 100 && b >= 64 && b <= 127) ||
-      (a === 169 && b === 254) ||
-      (a === 172 && b >= 16 && b <= 31) ||
-      (a === 192 && b === 168) ||
-      a >= 224
-    );
+  switch (isIP(address)) {
+    case 4:
+      return blockedV4.check(address, "ipv4");
+    case 6:
+      return !globalV6.check(address, "ipv6") || blockedV6.check(address, "ipv6");
+    default:
+      return true;
   }
-  const v6 = address.toLowerCase();
-  if (v6.startsWith("::ffff:")) return isPrivateAddress(v6.slice(7));
-  return v6 === "::" || v6 === "::1" || v6.startsWith("fc") || v6.startsWith("fd") || v6.startsWith("fe80");
 }

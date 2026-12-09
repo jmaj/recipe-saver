@@ -5,9 +5,8 @@ import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { AlertIcon } from "@/components/icons";
 import { buttonPrimary, field, label } from "@/components/ui";
-import { listGuestRecipes, removeGuestRecipes } from "@/lib/recipes/guest-store";
-import { MOVE_BATCH } from "@/lib/recipes/move";
-import { createAccount, moveGuestRecipes, type CreateAccountState } from "./actions";
+import { moveAllGuestRecipes } from "@/components/move-guest-recipes";
+import { createAccount, type CreateAccountState } from "./actions";
 
 const initialState: CreateAccountState = { error: null, email: "", created: false };
 
@@ -21,7 +20,7 @@ export function CreateAccountForm() {
   useEffect(() => {
     if (!state.created || started.current) return;
     started.current = true;
-    void moveAll().then(
+    void moveAllGuestRecipes().then(
       (moved) => router.push(moved > 0 ? `/?moved=${moved}` : "/?welcome=1"),
       () => setMoveError("Your account is ready, but your recipes couldn't be moved yet. They're still on this device."),
     );
@@ -30,7 +29,7 @@ export function CreateAccountForm() {
   async function retry() {
     setMoveError(null);
     try {
-      const moved = await moveAll();
+      const moved = await moveAllGuestRecipes();
       router.push(`/?moved=${moved}`);
     } catch {
       setMoveError("Your recipes still couldn't be moved. They're safe on this device; try again later.");
@@ -87,17 +86,4 @@ export function CreateAccountForm() {
       </p>
     </form>
   );
-}
-
-// Sends the guest book in batches; each batch leaves this device only once
-// it's safely in the account, so a failure halfway loses nothing.
-async function moveAll(): Promise<number> {
-  let moved = 0;
-  const recipes = listGuestRecipes();
-  for (let i = 0; i < recipes.length; i += MOVE_BATCH) {
-    const { movedIds } = await moveGuestRecipes(recipes.slice(i, i + MOVE_BATCH));
-    removeGuestRecipes(movedIds);
-    moved += movedIds.length;
-  }
-  return moved;
 }

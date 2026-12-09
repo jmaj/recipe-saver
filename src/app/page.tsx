@@ -1,7 +1,8 @@
 import { GuestBook } from "@/app/guest-pages";
 import { AppShell } from "@/components/shell/app-shell";
 import { getSessionUser } from "@/lib/auth";
-import { countCategories, listRecipes } from "@/lib/recipes/data";
+import { countCategories } from "@/lib/recipes/book";
+import { listRecipes } from "@/lib/recipes/data";
 import { isCategory } from "@/lib/recipes/types";
 import { BookView, type Flash } from "./book-view";
 

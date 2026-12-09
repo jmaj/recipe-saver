@@ -1,4 +1,4 @@
--- Story 11: delete my account.
+-- Delete my account.
 -- Lets a signed-in user delete their own account. Their recipes go with it,
 -- because recipes.user_id already deletes them along with the user
 -- (on delete cascade, 0001_recipes.sql). Adds a function only.

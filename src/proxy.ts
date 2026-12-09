@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { supabaseEnv } from "@/lib/supabase/env";
-import { checkActivity, LAST_SEEN_COOKIE, LAST_SEEN_MAX_AGE_S } from "@/lib/auth/activity";
+import { checkActivity, LAST_SEEN_COOKIE, lastSeenCookie } from "@/lib/auth/activity";
 
 // Refreshes the Supabase session on each request and applies the 30-day rule.
 // Guests are let through: their book lives in their own browser. Pages and
@@ -53,13 +53,7 @@ export async function proxy(request: NextRequest) {
   }
 
   if (activity === "touch") {
-    response.cookies.set(LAST_SEEN_COOKIE, String(Date.now()), {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: request.nextUrl.protocol === "https:",
-      path: "/",
-      maxAge: LAST_SEEN_MAX_AGE_S,
-    });
+    response.cookies.set(LAST_SEEN_COOKIE, String(Date.now()), lastSeenCookie(request.nextUrl.protocol === "https:"));
   }
   for (const [name, value] of Object.entries(cacheHeaders)) {
     response.headers.set(name, value);

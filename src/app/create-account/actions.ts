@@ -1,8 +1,9 @@
 "use server";
 
 import { getCurrentUser } from "@/lib/auth";
-import { insertRecipes } from "@/lib/recipes/data";
+import { insertMovedRecipes } from "@/lib/recipes/data";
 import { cleanMovedRecipes } from "@/lib/recipes/move";
+import { startActivityClock } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 
 export type CreateAccountState = { error: string | null; email: string; created: boolean };
@@ -46,6 +47,7 @@ export async function createAccount(_previous: CreateAccountState, formData: For
     console.error("Sign-up returned no session: turn off Confirm email in Supabase.");
     return fail("Creating accounts isn't working right now. Your recipes are still on this device.");
   }
+  await startActivityClock();
   return { error: null, email, created: true };
 }
 
@@ -53,7 +55,7 @@ export async function createAccount(_previous: CreateAccountState, formData: For
 // ids that made it, so the browser removes only those.
 export async function moveGuestRecipes(batch: unknown): Promise<{ movedIds: string[] }> {
   await getCurrentUser();
-  const cleaned = cleanMovedRecipes(batch);
-  await insertRecipes(cleaned.map((c) => c.recipe));
-  return { movedIds: cleaned.map((c) => c.id) };
+  const recipes = cleanMovedRecipes(batch);
+  await insertMovedRecipes(recipes);
+  return { movedIds: recipes.map((r) => r.guestId) };
 }

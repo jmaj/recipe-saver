@@ -1,4 +1,5 @@
-import type { Category, RecipeDraft, Section } from "./types";
+import { makeTags } from "./tags";
+import { missingParts, type Category, type RecipeDraft, type Section } from "./types";
 
 // Reads a recipe out of a web page's HTML. Most recipe sites include
 // schema.org "Recipe" data as JSON-LD for search engines; that's what we read.
@@ -21,10 +22,7 @@ export function parseRecipePage(html: string, sourceUrl: string): RecipeDraft {
   const category = pickCategory(siteCategories, keywords, title ?? "");
   const tags = makeTags([...keywords, ...cuisines, ...siteCategories], category);
 
-  const missing: string[] = [];
-  if (!title) missing.push("title");
-  if (ingredients.length === 0) missing.push("ingredients");
-  if (steps.length === 0) missing.push("steps");
+  const missing = missingParts({ title, ingredients, steps });
 
   return {
     sourceUrl,
@@ -267,31 +265,4 @@ export function pickCategory(siteCategories: string[], keywords: string[], title
     }
   }
   return "Other";
-}
-
-// Sites stuff keywords with search words; these say nothing about a recipe.
-const NOISE = new Set(["recipe", "recipes", "best", "easy", "homemade", "the best", "simple", "quick and easy"]);
-// Category names repeat what the category chip already shows.
-const CATEGORY_LIKE = new Set([
-  ...["breakfast", "lunch", "dinner", "dessert", "snack", "side", "drink", "other"],
-  ...["main course", "main dish", "mains", "main", "desserts", "snacks", "sides", "drinks"],
-]);
-
-// Lowercase, so "Pasta" and "pasta" are one tag; drop noise, category
-// names and anything too long to be a useful tag.
-export function makeTags(candidates: string[], category: Category): string[] {
-  const seen = new Set<string>();
-  for (const raw of candidates) {
-    const tag = raw
-      .toLowerCase()
-      .replace(/\s+/g, " ")
-      .replace(/^(the )?best /, "")
-      .replace(/ recipes?$/, "")
-      .trim();
-    if (!tag || tag.length > 30 || NOISE.has(tag) || CATEGORY_LIKE.has(tag)) continue;
-    if (tag === category.toLowerCase()) continue;
-    seen.add(tag);
-    if (seen.size === 8) break;
-  }
-  return [...seen];
 }
