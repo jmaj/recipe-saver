@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CheckIcon, CloseIcon } from "@/components/icons";
+import { buttonPrimary, buttonSecondary } from "@/components/ui";
 import { hostOf } from "@/lib/recipes/host";
 import { countItems, type Section } from "@/lib/recipes/types";
 
@@ -106,7 +107,7 @@ export function CookView({
                 aria-label={s.name}
                 aria-pressed={size === i}
                 onClick={() => setSize(i)}
-                className={`flex h-10 w-10 items-center justify-center rounded-md text-[15px] font-semibold transition-colors ${
+                className={`flex size-11 items-center justify-center rounded-md lg:size-10 text-[15px] font-semibold transition-colors ${
                   size === i ? "bg-ink text-on-ink" : "text-text-2 hover:text-ink"
                 }`}
               >
@@ -116,6 +117,21 @@ export function CookView({
           </div>
         </div>
       </header>
+
+      {total === 0 && countItems(steps) === 0 ? (
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-3 px-4 py-16 text-center">
+          <h1 className="text-2xl font-bold">Nothing to cook from yet</h1>
+          <p className="text-text-2">This card has no ingredients or steps. Add them from the original page, then come back.</p>
+          <div className="mt-2 flex flex-wrap justify-center gap-2">
+            <Link href={`/recipes/${id}/edit`} className={buttonPrimary}>
+              Add them
+            </Link>
+            <a href={sourceUrl} target="_blank" rel="noreferrer noopener" className={buttonSecondary}>
+              Open the original
+            </a>
+          </div>
+        </div>
+      ) : null}
 
       <div className={`mx-auto grid w-full max-w-6xl gap-10 px-4 py-6 lg:grid-cols-[2fr_3fr] lg:gap-14 lg:px-8 lg:py-10 ${SIZES[size].text} leading-snug`}>
         {total > 0 ? (
@@ -140,7 +156,7 @@ export function CookView({
                           <span
                             aria-hidden
                             className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border-2 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent ${
-                              isTicked ? "border-good bg-good text-white" : "border-line-strong bg-canvas"
+                              isTicked ? "border-good bg-good text-on-good" : "border-line-strong bg-canvas"
                             }`}
                           >
                             {isTicked ? <CheckIcon className="size-5" /> : null}
@@ -205,7 +221,7 @@ export function CookView({
 
       <p className="mx-auto w-full max-w-6xl px-4 pb-10 text-sm text-muted lg:px-8">
         From{" "}
-        <a href={sourceUrl} target="_blank" rel="noreferrer noopener" className="font-medium text-text-2 underline-offset-4 hover:underline">
+        <a href={sourceUrl} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center font-medium text-text-2 underline-offset-4 hover:underline">
           {hostOf(sourceUrl)}
         </a>
       </p>

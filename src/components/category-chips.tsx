@@ -23,7 +23,7 @@ export function CategoryChips({
               type="button"
               aria-pressed={selected}
               onClick={() => onChange(category)}
-              className={`h-10 rounded-full border px-3.5 text-sm font-medium transition-colors ${
+              className={`h-11 rounded-full lg:h-10 border px-3.5 text-sm font-medium transition-colors ${
                 selected
                   ? "border-ink bg-ink text-on-ink"
                   : "border-line bg-canvas text-text-2 hover:border-line-strong hover:text-ink"

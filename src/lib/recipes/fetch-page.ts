@@ -13,16 +13,7 @@ export type PageResult =
 
 // Finds the first web address in what was pasted or shared. Android's share
 // sheet often sends "Page title https://..." rather than a bare link.
-export function extractUrl(input: string): string | null {
-  const match = input.match(/https?:\/\/[^\s<>"']+/i);
-  if (!match) return null;
-  try {
-    const url = new URL(match[0]);
-    return url.protocol === "https:" || url.protocol === "http:" ? url.toString() : null;
-  } catch {
-    return null;
-  }
-}
+export { extractUrl } from "./link";
 
 // Fetches a recipe page on the server. The address comes from the user, so
 // each hop is checked to stop it reaching private or internal addresses.

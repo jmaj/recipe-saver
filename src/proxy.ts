@@ -70,8 +70,8 @@ function withCookies(
 }
 
 export const config = {
-  // Skip static files, images, the design drafts and the app manifest.
+  // Skip static files, images and the app manifest.
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|design/|manifest.webmanifest|icons/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|icons/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };

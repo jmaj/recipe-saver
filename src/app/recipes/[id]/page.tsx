@@ -109,7 +109,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[id]">)
               href={recipe.sourceUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="flex w-fit items-center gap-2 text-sm text-muted hover:text-ink"
+              className="flex min-h-11 w-fit items-center gap-2 text-sm text-muted hover:text-ink"
             >
               From <span className="font-medium text-text-2">{host}</span> <ExternalIcon className="size-4" />
             </a>

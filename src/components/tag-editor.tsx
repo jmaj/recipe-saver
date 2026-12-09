@@ -39,7 +39,7 @@ export function TagEditor({
               <button
                 type="button"
                 onClick={() => onChange(tags.filter((t) => t !== tag))}
-                className="flex h-9 items-center gap-1.5 rounded-full border border-line bg-subtle pr-2.5 pl-3 text-sm font-medium text-ink hover:border-line-strong"
+                className="flex h-11 items-center gap-1.5 rounded-full lg:h-9 border border-line bg-subtle pr-2.5 pl-3 text-sm font-medium text-ink hover:border-line-strong"
                 aria-label={`Remove tag ${tag}`}
               >
                 {tag} <span aria-hidden className="text-muted">×</span>

@@ -9,6 +9,7 @@ import { SectionList } from "@/components/section-list";
 import { TagEditor } from "@/components/tag-editor";
 import { buttonGhost, buttonPrimary, buttonSecondary, field, label } from "@/components/ui";
 import { hostOf } from "@/lib/recipes/host";
+import { extractUrl } from "@/lib/recipes/link";
 import { countItems, type Category, type RecipeDraft } from "@/lib/recipes/types";
 import { readRecipe, saveRecipe } from "./actions";
 
@@ -20,6 +21,8 @@ type Stage =
 
 type Found = Record<(typeof PARTS)[number], boolean>;
 const PARTS = ["Title", "Photo", "Ingredients", "Steps"] as const;
+
+const BAD_LINK = "We couldn't find a web link in that. Paste the page's address, starting with https://";
 
 // How long the ticks stay up once the page is read, so you see what was found.
 const SHOW_FOUND_MS = 700;
@@ -38,17 +41,24 @@ export function SaveFlow({
 
   async function read(input: string) {
     const mine = ++attempt.current;
-    setStage({ name: "reading", url: input });
-    const result = await readRecipe(input);
+    // Shared or pasted text often has words around the link; keep just the link.
+    const url = extractUrl(input);
+    if (!url) {
+      setStage({ name: "enter", error: BAD_LINK });
+      return;
+    }
+    setLink(url);
+    setStage({ name: "reading", url });
+    const result = await readRecipe(url);
     if (mine !== attempt.current) return; // Stopped or replaced meanwhile.
     if (result.status === "bad-link") {
-      setStage({ name: "enter", error: "That doesn't look like a web link. It should start with https://" });
+      setStage({ name: "enter", error: BAD_LINK });
       return;
     }
     const d = result.draft;
     setStage({
       name: "reading",
-      url: input,
+      url,
       found: { Title: !!d.title, Photo: !!d.photoUrl, Ingredients: d.ingredients.length > 0, Steps: d.steps.length > 0 },
     });
     await new Promise((r) => setTimeout(r, SHOW_FOUND_MS));
@@ -140,7 +150,7 @@ function EnterLink({
           Recipe link
         </label>
         <div
-          className={`flex h-13 items-center gap-2 rounded-lg border bg-canvas pr-1.5 pl-3.5 transition-colors focus-within:outline-2 focus-within:outline-ink ${
+          className={`flex h-14 items-center gap-2 rounded-lg border bg-canvas pr-1.5 pl-3.5 lg:h-13 transition-colors focus-within:outline-2 focus-within:outline-ink ${
             error ? "border-danger" : "border-line hover:border-line-strong"
           }`}
         >
@@ -148,8 +158,11 @@ function EnterLink({
           <input
             id="link"
             ref={input}
-            type="url"
+            type="text"
             inputMode="url"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
             autoFocus
             value={link}
             onChange={(e) => setLink(e.target.value)}
@@ -168,7 +181,7 @@ function EnterLink({
                 input.current?.focus();
               }
             }}
-            className="h-10 rounded-md border border-line bg-subtle px-3 text-sm font-semibold hover:border-line-strong"
+            className="h-11 rounded-md border border-line bg-subtle px-3.5 text-sm font-semibold hover:border-line-strong lg:h-10"
           >
             Paste
           </button>
@@ -209,7 +222,7 @@ function Reading({ url, found, onStop }: { url: string; found?: Found; onStop: (
                 {state === "waiting" ? (
                   <span className="size-5 animate-spin rounded-full border-2 border-line border-t-ink" aria-hidden />
                 ) : state === "found" ? (
-                  <span className="flex size-5 items-center justify-center rounded-full bg-good text-white">
+                  <span className="flex size-5 items-center justify-center rounded-full bg-good text-on-good">
                     <CheckIcon className="size-3.5" />
                   </span>
                 ) : (
@@ -358,7 +371,7 @@ function IncompleteCard({ draft, reason }: { draft: RecipeDraft; reason: string 
         </label>
         <p className="flex items-center gap-2 text-sm">
           <LinkIcon className="size-4 text-muted" />
-          <a href={draft.sourceUrl} target="_blank" rel="noreferrer noopener" className="truncate text-accent underline-offset-4 hover:underline">
+          <a href={draft.sourceUrl} target="_blank" rel="noreferrer noopener" className="flex min-h-11 items-center truncate text-accent underline-offset-4 hover:underline">
             {draft.sourceUrl}
           </a>
         </p>

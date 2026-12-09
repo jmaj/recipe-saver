@@ -1,6 +1,6 @@
 # Recipe Saver: design
 
-Draft screens: `public/design/index.html`. Static, for agreeing the look.
+The first draft screens were removed after the refresh; the built app is the reference now. Screens are reviewed from captures of the real app at phone and desktop width.
 
 ## What the other tools taught us
 
