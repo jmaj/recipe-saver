@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { supabaseEnv } from "@/lib/supabase/env";
+import { checkActivity, LAST_SEEN_COOKIE, LAST_SEEN_MAX_AGE_S } from "@/lib/auth/activity";
 
 // Refreshes the Supabase session on each request and sends signed-out
 // visitors to the sign-in page. This is an early check only: pages and
@@ -32,6 +33,18 @@ export async function proxy(request: NextRequest) {
   const signedIn = Boolean(data?.claims?.sub);
   const onSignIn = request.nextUrl.pathname.startsWith("/sign-in");
 
+  const activity = signedIn ? checkActivity(request.cookies.get(LAST_SEEN_COOKIE)?.value, Date.now()) : "fresh";
+  if (activity === "expired") {
+    // 30 days without use: end this device's session (other devices stay signed in).
+    await supabase.auth.signOut({ scope: "local" });
+    const signInUrl = request.nextUrl.clone();
+    signInUrl.pathname = "/sign-in";
+    signInUrl.search = "?away=1";
+    const redirect = withCookies(NextResponse.redirect(signInUrl), response, cacheHeaders);
+    redirect.cookies.delete(LAST_SEEN_COOKIE);
+    return redirect;
+  }
+
   if (!signedIn && !onSignIn) {
     const signInUrl = request.nextUrl.clone();
     signInUrl.pathname = "/sign-in";
@@ -47,6 +60,15 @@ export async function proxy(request: NextRequest) {
     return withCookies(NextResponse.redirect(home), response, cacheHeaders);
   }
 
+  if (activity === "touch") {
+    response.cookies.set(LAST_SEEN_COOKIE, String(Date.now()), {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: request.nextUrl.protocol === "https:",
+      path: "/",
+      maxAge: LAST_SEEN_MAX_AGE_S,
+    });
+  }
   for (const [name, value] of Object.entries(cacheHeaders)) {
     response.headers.set(name, value);
   }
