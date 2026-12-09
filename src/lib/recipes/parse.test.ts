@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { makeTags, parseRecipePage, pickCategory } from "./parse";
+import { clean, makeTags, parseRecipePage, pickCategory } from "./parse";
 
 // Made-up pages. No text here comes from a real recipe site.
 const page = (jsonLd: string, head = "") =>
@@ -115,5 +115,12 @@ describe("makeTags", () => {
       "avocado toast",
       "chocolate",
     ]);
+  });
+});
+
+describe("clean", () => {
+  it("tidies doubled and comma-led notes", () => {
+    expect(clean("2 garlic cloves (, minced)")).toBe("2 garlic cloves (minced)");
+    expect(clean("1 can tomato ((or passata))")).toBe("1 can tomato (or passata)");
   });
 });

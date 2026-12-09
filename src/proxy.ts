@@ -36,6 +36,8 @@ export async function proxy(request: NextRequest) {
     const signInUrl = request.nextUrl.clone();
     signInUrl.pathname = "/sign-in";
     signInUrl.search = "";
+    const destination = request.nextUrl.pathname + request.nextUrl.search;
+    if (destination !== "/") signInUrl.searchParams.set("next", destination);
     return withCookies(NextResponse.redirect(signInUrl), response, cacheHeaders);
   }
   if (signedIn && onSignIn) {

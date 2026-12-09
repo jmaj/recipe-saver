@@ -10,6 +10,7 @@ export async function signIn(
   formData: FormData,
 ): Promise<SignInState> {
   const email = String(formData.get("email") ?? "").trim();
+  const next = safeNext(formData.get("next"));
   const password = String(formData.get("password") ?? "");
   if (!email || !password) {
     return { error: "Enter your email and password.", email };
@@ -21,7 +22,13 @@ export async function signIn(
     // Same message for every failure, so it doesn't reveal which accounts exist.
     return { error: "That email and password don't match.", email };
   }
-  redirect("/");
+  redirect(next);
+}
+
+// Only our own pages: a path starting with one "/", never "//" or a full
+// address, so a link can't send you to another site after signing in.
+function safeNext(value: FormDataEntryValue | null): string {
+  return typeof value === "string" && /^\/(?![\\/])/.test(value) ? value : "/";
 }
 
 export async function signOut() {

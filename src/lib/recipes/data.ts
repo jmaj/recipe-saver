@@ -93,3 +93,43 @@ export async function insertRecipe(recipe: NewRecipe): Promise<void> {
   });
   if (error) throw new Error(`Couldn't save the recipe: ${error.message}`);
 }
+
+export async function getRecipe(id: string): Promise<Recipe | null> {
+  await getCurrentUser();
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("recipes").select("*").eq("id", id).maybeSingle();
+  if (error) throw new Error(`Couldn't load the recipe: ${error.message}`);
+  return data ? fromRow(data as Row) : null;
+}
+
+export async function updateRecipe(id: string, recipe: NewRecipe): Promise<void> {
+  await getCurrentUser();
+  const supabase = await createClient();
+  const { error, count } = await supabase
+    .from("recipes")
+    .update(
+      {
+        source_url: recipe.sourceUrl,
+        title: recipe.title,
+        photo_url: recipe.photoUrl,
+        ingredients: recipe.ingredients,
+        steps: recipe.steps,
+        category: recipe.category,
+        tags: recipe.tags,
+        note: recipe.note,
+        incomplete: recipe.incomplete,
+      },
+      { count: "exact" },
+    )
+    .eq("id", id);
+  if (error) throw new Error(`Couldn't save your changes: ${error.message}`);
+  if (count === 0) throw new Error("That recipe doesn't exist any more.");
+}
+
+export async function deleteRecipe(id: string): Promise<void> {
+  await getCurrentUser();
+  const supabase = await createClient();
+  const { error } = await supabase.from("recipes").delete().eq("id", id);
+  if (error) throw new Error(`Couldn't delete the recipe: ${error.message}`);
+}
