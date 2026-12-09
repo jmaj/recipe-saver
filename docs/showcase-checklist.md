@@ -40,4 +40,10 @@ Everything here is a founder step: agents don't have, and must never get, the li
 - Settings, then Domains: add a free `*.vercel.app` name (for example `recipe-saver-showcase.vercel.app`, if it's free to take) and set its Git branch to `staging`. Not confirmed: which names are available.
 
 ## Results
-_Not run yet._
+**2026-12-09, on the showcase address:**
+- Opened with no login: the app loads, not a Vercel sign-in page.
+- As a guest, real recipes were read and saved with ingredients and steps.
+- Creating an account moved the guest recipe in ("Moved 1 recipe to your account"), and deleting the account worked. Every test account is gone.
+- **Open:** these runs went into the Staging project (`yispdfmhcbknhlxqeyxm`), not Prod (`vthbaeakvmsuyxxhsegw`): the `staging`-only values hadn't reached a build yet. Prod already has 0001 to 0004. Next: confirm a new account on the showcase lands in Prod (the sign-in cookie is named after the project).
+
+**Tip:** the sign-in cookie's name, `sb-<project id>-auth-token`, shows which project a site uses. Vercel bakes these values in when it builds, so a change only applies after a new build of that branch.
