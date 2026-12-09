@@ -44,6 +44,7 @@ Everything here is a founder step: agents don't have, and must never get, the li
 - Opened with no login: the app loads, not a Vercel sign-in page.
 - As a guest, real recipes were read and saved with ingredients and steps.
 - Creating an account moved the guest recipe in ("Moved 1 recipe to your account"), and deleting the account worked. Every test account is gone.
-- **Open:** these runs went into the Staging project (`yispdfmhcbknhlxqeyxm`), not Prod (`vthbaeakvmsuyxxhsegw`): the `staging`-only values hadn't reached a build yet. Prod already has 0001 to 0004. Next: confirm a new account on the showcase lands in Prod (the sign-in cookie is named after the project).
+- Those first runs went into the Staging project (`yispdfmhcbknhlxqeyxm`): the `staging`-only values hadn't reached a build yet.
+- **Rerun after the fix:** a guest recipe moved into a new account in Prod (`vthbaeakvmsuyxxhsegw`), and deleting the account worked. Pull request previews use Staging. **Done.**
 
 **Tip:** the sign-in cookie's name, `sb-<project id>-auth-token`, shows which project a site uses. Vercel bakes these values in when it builds, so a change only applies after a new build of that branch.
