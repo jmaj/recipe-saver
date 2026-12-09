@@ -63,28 +63,70 @@ export function readText(value: unknown, max: number): string | null {
   return text || null;
 }
 
-// The edit form shows each list as plain text: one item per line, and a line
-// starting with "#" begins a new heading, like "# For the sauce".
-export function sectionsToText(sections: Section[]): string {
+// The edit form shows each list as plain text. Ingredients: one per line.
+// Steps: separated by a blank line, so a long step that wraps never blurs into
+// the next. A line starting with "#" begins a heading, like "# For the sauce".
+export function sectionsToText(sections: Section[], spaced = false): string {
+  const gap = spaced ? "\n\n" : "\n";
   return sections
-    .map((s) => [s.section ? `# ${s.section}` : null, ...s.items].filter(Boolean).join("\n"))
+    .map((s) => [s.section ? `# ${s.section}` : null, ...s.items].filter(Boolean).join(gap))
     .join("\n\n");
 }
 
-export function textToSections(text: unknown): Section[] {
+/**
+ * Reads the edit box back into sections. With `spaced`, items are separated by
+ * blank lines and lines within one item are joined, unless the text has no
+ * blank lines between items at all, in which case each line is an item (so
+ * typing one step per line still works).
+ */
+export function textToSections(text: unknown, spaced = false): Section[] {
   if (typeof text !== "string") return [];
+  const lines = text.replace(/\r/g, "").split("\n").slice(0, 2000).map((l) => l.trim());
+  const byParagraph = spaced && hasBlankLineBetweenItems(lines);
   const sections: Section[] = [];
   let current: Section = { section: null, items: [] };
-  for (const raw of text.split("\n").slice(0, 500)) {
-    const line = raw.trim();
-    if (!line) continue;
+  let paragraph: string[] = [];
+
+  const flush = () => {
+    if (paragraph.length > 0) current.items.push(cleanItem(paragraph.join(" ")));
+    paragraph = [];
+  };
+
+  for (const line of lines) {
     if (line.startsWith("#")) {
+      flush();
       if (current.items.length > 0 || current.section) sections.push(current);
       current = { section: line.replace(/^#+\s*/, "").slice(0, 120) || null, items: [] };
+    } else if (!line) {
+      flush();
+    } else if (byParagraph) {
+      paragraph.push(line);
     } else {
-      current.items.push(line.replace(/^([-*•]|\d+[.)])\s+/, "").slice(0, 1000));
+      current.items.push(cleanItem(line));
     }
   }
+  flush();
   if (current.items.length > 0) sections.push(current);
   return readSections(sections.filter((s) => s.items.length > 0));
+}
+
+function hasBlankLineBetweenItems(lines: string[]): boolean {
+  let seenItem = false;
+  let blankAfterItem = false;
+  for (const line of lines) {
+    if (line.startsWith("#")) {
+      seenItem = false;
+      blankAfterItem = false;
+    } else if (!line) {
+      if (seenItem) blankAfterItem = true;
+    } else {
+      if (blankAfterItem) return true;
+      seenItem = true;
+    }
+  }
+  return false;
+}
+
+function cleanItem(item: string): string {
+  return item.replace(/^([-*•]|\d+[.)])\s+/, "").slice(0, 1000);
 }

@@ -3,13 +3,13 @@ import type { Section } from "@/lib/recipes/types";
 export function SectionList({ sections, ordered }: { sections: Section[]; ordered?: boolean }) {
   const List = ordered ? "ol" : "ul";
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       {sections.map((section, index) => (
-        <div key={index} className="flex flex-col gap-1.5">
-          {section.section ? <h3 className="text-sm font-semibold">{section.section}</h3> : null}
-          <List className={`flex flex-col gap-1.5 pl-5 ${ordered ? "list-decimal" : "list-disc"}`}>
+        <div key={index} className="flex flex-col gap-2">
+          {section.section ? <h4 className="text-sm font-semibold">{section.section}</h4> : null}
+          <List className={`flex flex-col gap-2 pl-5 text-text-2 marker:text-muted ${ordered ? "list-decimal" : "list-disc"}`}>
             {section.items.map((item, i) => (
-              <li key={i}>{item}</li>
+              <li key={i} className="pl-1">{item}</li>
             ))}
           </List>
         </div>

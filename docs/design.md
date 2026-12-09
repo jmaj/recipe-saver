@@ -48,17 +48,42 @@ Every tool piles planning, shopping or sharing on top of saving. None says what 
 3. Tap a line to tick it; a tally shows "2 of 9 ticked" and "Clear ticks" resets.
 4. Tap a step to mark your place. Three text sizes at the top. Ticks clear when you leave the recipe.
 
-## Visual direction
+## Visual direction (refresh, 2026-12-09)
 
-- **Type.** Recipe titles in the phone's own serif (Noto Serif on Android), everything else in the system sans. System fonts load instantly; the serif makes it feel like a cookbook. Body 16px, titles 18 to 28px, cooking text 22, 26 or 31px.
-- **Colour.** Warm flour-white background, near-black ink, one paprika accent (#A8431C) used only for the main action and step numbers. Amber is kept for "incomplete" and nothing else, so it always means the same thing. Green means ticked. All text pairs meet at least 4.5:1 contrast.
-- **Photos.** Linked from the source site. When missing, an outlined "No photo" box.
-- **Spacing.** 16px page margin, 8px steps, 14 to 18px corners. Rows, not a photo grid: titles matter more when searching.
-- **Touch.** Every tap target at least 44px, main buttons 52 to 56px, the save button pinned within thumb reach on a phone.
-- **Light and dark.** Follows the phone's setting. Dark uses warm browns, not blue-grey, and a lighter accent so the button stays readable.
+Replaces the first direction (cream, paprika and serif titles). The flows above don't change; the look and the desktop layout do.
+
+**The feel.** Bright and exact, like a well-made tool: white surfaces, food photos doing the colour work, thin lines instead of shadows, and one dark button per screen so the next step is obvious. We borrow qualities from products the founder likes (warm photo-led browsing, precise type and spacing, a real desktop app shell), not their layouts or branding.
+
+**Tokens**
+
+| Token | Light | Dark | Used for |
+|---|---|---|---|
+| canvas | #FFFFFF | #0B1120 | page background |
+| subtle | #F8FAFC | #111827 | sidebar, wells, ingredient card |
+| ink | #0F172A | #F1F5F9 | text, the main button (hover #1E293B) |
+| text-2 | #475569 | #CBD5E1 | secondary text |
+| muted | #64748B | #94A3B8 | hints, counts (4.8:1 on white) |
+| faint | #94A3B8 | #64748B | decorative only (dots, dividers), never text |
+| line | #E2E8F0 | #1F2937 | 1px borders and dividers |
+| accent | #2563EB | #60A5FA | selected, links, focus, current step |
+| accent-soft | #EFF6FF | #172554 | current step background |
+| good | #059669 | #34D399 | saved, ticked, "screen stays on" |
+| warn / warn-soft | #B45309 / #FFFBEB | #FBBF24 / #271A05 | incomplete only |
+| danger | #E11D48 | #FB7185 | delete only |
+
+- **Type.** Plus Jakarta Sans for everything (self-hosted at build, no requests to Google). Headings 24 to 32px, semibold, -0.02em; body 15 to 16px, line height 1.6; numbers in tabular figures so quantities and step numbers line up. Cooking text S/M/L = 18/22/27px.
+- **Spacing.** 8px grid (4px for tight pairs). Page margin 16px on phones, 32px on desktop.
+- **Shape.** Cards 12px corners with a 1px line and a soft lift on hover; inputs and buttons 8px; chips fully round. Touch targets at least 44px.
+- **Focus.** 2px rings in ink (inputs) or accent (chips, links), always visible on keyboard use.
+- **Ticked ingredients** use muted grey with a strike-through (4.8:1), so they recede but stay readable at the stove.
+
+**Layout**
+
+- **Phone (390 to 430px).** One column. The book is a feed of photo cards (4:3 photo, title, category, two tags and "+N"). The main action is a floating round button bottom right.
+- **Desktop (1024px and up).** An app shell: a 240px sidebar (brand, "Save a recipe", categories with counts, sign out) and a wide main area. The book is a 3 or 4 column photo grid with search on top ("/" or ⌘K focuses it). Saving opens as a 640px dialog over the book. The card is two columns (photo and ingredients on the left, steps on the right). The cooking view is full screen.
 
 ## Decisions (founder, 2026-12-08)
 
 1. **After saving:** land in the book with the new card on top and a short "Saved to Dinner" line.
-2. **Book layout:** a list, with the photo kept as a thumbnail on each row. Every card keeps its photo link, so a photo-grid layout can be added later without changing what's stored.
+2. **Book layout:** a list, with the photo kept as a thumbnail on each row. *Replaced 2026-12-09: the refresh moves to photo cards (feed on phones, grid on desktop).*
 3. **Check screen:** ingredients and steps folded away behind a count, which opens to show them.

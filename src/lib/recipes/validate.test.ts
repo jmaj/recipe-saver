@@ -17,6 +17,22 @@ describe("edit text round trip", () => {
   });
 });
 
+describe("steps separated by blank lines", () => {
+  it("joins wrapped lines within a step and splits on blank lines", () => {
+    const text = "# Base\n\nMix the flour\nand butter.\n\nPress into a tin.\n\n# Top\n\nBake.";
+    expect(textToSections(text, true)).toEqual([
+      { section: "Base", items: ["Mix the flour and butter.", "Press into a tin."] },
+      { section: "Top", items: ["Bake."] },
+    ]);
+  });
+  it("round trips, and still accepts one step per line", () => {
+    const sections = [{ section: null, items: ["First step.", "Second step."] }];
+    expect(sectionsToText(sections, true)).toBe("First step.\n\nSecond step.");
+    expect(textToSections(sectionsToText(sections, true), true)).toEqual(sections);
+    expect(textToSections("First step.\nSecond step.", true)).toEqual(sections);
+  });
+});
+
 describe("form checks", () => {
   it("rejects bad shapes and non-web links", () => {
     expect(readSections("not json")).toEqual([]);
