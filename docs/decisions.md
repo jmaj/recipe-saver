@@ -30,3 +30,9 @@ The project is a showcase, so the sign-in wall goes. Guests keep recipes in thei
 - **Deleting an account** runs a database function that deletes only the signed-in user; their recipes go with it (the table already deletes them with the user). No admin key is needed in the app.
 - **Reading pages is capped at 30 an hour per visitor**, since the reader is now open to anyone. Visitors are told apart by a scrambled (hashed, salted) form of their IP address, never the address itself, and those records are deleted after an hour.
 - **How it's built:** the pages read recipes through one recipe store with two backends, the browser for guests and the existing server code for accounts, so every screen works the same for both.
+
+## 2026-12-09: How the page-read limit fails
+The limit (30 reads an hour per visitor) lives in a database function, `allow_page_read`, so calling it directly can't raise it. Visitors are a salted SHA-256 hash of their IP address, with the salt in the `READ_LIMIT_SALT` secret.
+- **Secret missing on the real site:** reading is switched off and the save screen says so, so a forgotten secret is noticed instead of leaving the reader unlimited. On a developer's own computer the limit is simply off.
+- **Database can't be asked** (for example, the setup file hasn't been run yet): the read is let through and the error is logged, so a database hiccup doesn't stop everyone saving recipes.
+- Past the limit, the link can still be saved as an incomplete card, so nothing is lost.
