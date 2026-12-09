@@ -2,7 +2,7 @@
 
 Save any recipe from the web as a clean card: ingredients, steps, a category and tags, without the life story and the pop-ups. Paste a link, or share a page from your phone, and it's in your book.
 
-**Try it:** https://recipe-saver-git-staging-jmaj-projects.vercel.app
+**Try it:** https://recipe-saver-showcase.vercel.app
 
 <img src="docs/demo.gif" alt="Saving, finding and cooking from a recipe in Recipe Saver" width="300">
 
@@ -21,7 +21,7 @@ Recipe Saver is the first thing that team shipped. Every feature went through a 
 3. **Cook from it.** "Start cooking" gives you adjustable text, tick-off ingredients, and a screen that stays awake.
 4. **Keep it or not.** No account needed: recipes stay in your browser. Create an account to keep them on any device; your saved recipes come with you. You can delete the account, and everything in it, at any time.
 
-Fair use: each visitor can read 30 recipe pages an hour. [What we store](https://recipe-saver-git-staging-jmaj-projects.vercel.app/what-we-store) explains the rest in plain words.
+Fair use: each visitor can read 30 recipe pages an hour. [What we store](https://recipe-saver-showcase.vercel.app/what-we-store) explains the rest in plain words.
 
 ## How it works
 
