@@ -15,7 +15,7 @@ Taken from the playbook's "Setup before anything runs". Items marked "(not confi
 **Decided at setup (2026-12-08):**
 - **Tools:** Next.js (website), Supabase (database and sign-in), Vercel (hosting, with a preview link for each change). All on free plans with no card. Vercel's free plan is for personal, non-commercial use only.
 - **No Slack.** The GitHub phone app handles notifications, replies (an "@claude" comment starts a new run) and cancelling runs.
-- **Test and live:** two Supabase projects, which is the free limit. A free project pauses after a week without use; a weekly keep-awake job for the live project comes later.
+- **Test and live:** two Supabase projects, which is the free limit. A free project pauses after a week without use. Not needed (2026-12-09): this is a test run that isn't going live, so there's no keep-awake job and `recipe-saver-live` stays unused. If the test project pauses, restore it from the Supabase dashboard.
 - **Sign-in:** email and password through Supabase, with public sign-ups switched off.
 
 **Where agents run:** GitHub Actions, as the Claude GitHub App rather than as you. Choosing somewhere else means redoing stages 2 to 4.
@@ -64,6 +64,8 @@ Blocks live in different places, so set each one up separately:
 - [x] **You:** you're notified on the GitHub phone app when agents post. Proven 2026-12-08, after turning on the app's push notifications (email worked from the start)
 - [x] **You:** a deliberately broken change fails the checks and can't merge. Proven 2026-12-08: pull request #2 failed "check" and the merge was blocked. Pull request #1 showed checks passing and a Vercel preview link
 - [ ] **You:** you can undo a release on the practice site (not tested: skipped by the founder on 2026-12-08. Method when needed: "Revert" on the merged pull request, then merge the revert)
+
+**Going live: not needed (2026-12-09).** The project is a showcase; nothing is launched to real users.
 
 **Decided 2026-12-08: option A for pull requests.** Claude in GitHub pushes a branch and posts a "Create PR" link instead of opening pull requests itself (by design). The founder taps the link, so the founder authors every pull request. GitHub doesn't let an author approve their own pull request, so `main` needs no approval. The founder's merge click is the go-live approval. This holds only while the founder is the only person with write access and agents are blocked from merging. Revisit if QA approval or a second person is added.
 

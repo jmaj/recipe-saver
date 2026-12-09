@@ -1,5 +1,7 @@
 # Recipe Saver: vision
 
+> **Status (2026-12-09):** this was a test run of an agent setup (`AGENTS.md`, `CLAUDE.md` and the role files in `.claude/agents/`). It isn't going live. The public repository and the `staging` site are the showcase of what that setup built.
+
 ## What it is
 A private recipe book on the web. Paste or share a recipe link, and Recipe Saver reads the page and turns it into a recipe card. The card has a title, a photo, ingredients, steps, a meal category, tags and a link back to the original. You find recipes later by searching, by category or by tag, and you cook from a view made for the kitchen.
 
