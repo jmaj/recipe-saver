@@ -21,10 +21,11 @@ Tickets and sizes come when building starts.
 8. **Real-link test.** The import is tried on 20 to 30 recipe links I supply. I get a short list showing which worked fully, which partly and which failed. "Full" means the title, ingredients and steps were found (the photo doesn't count). The milestone passes if at least 70% are full and none are lost.
    - *Done means:* I give 20 to 30 links and get back a list with one row per link, each marked "full", "partial" or "failed", plus what was missing for the partial ones.
 
-## Milestone 2 (rough)
-- **AI-suggested tags and category.** AI reads the page and suggests tags and a category, reusing the tags I already have. It comes only after a free provider is confirmed and I approve it, because the page text goes to that company.
+## Milestone 2
+- Not chosen yet. Decided after a few weeks of real use.
 
 ## Later
+- **AI-suggested tags and category** (backlogged 2026-12-09). AI reads the page and suggests tags and a category, reusing the tags I already have. Waits until there's an AI provider that stays free, and I approve sending page text to it.
 - **Want-to-cook list with a weekly phone reminder.** It targets forgetting directly, but it's more than milestone 1 needs.
 
 

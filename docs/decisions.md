@@ -19,3 +19,6 @@ Cards store the photo's address on the recipe site and show it from there (`<img
 
 ## 2026-12-09: 30 days without use signs you out, built into the app
 Supabase's own inactivity timeout needs the paid Pro plan, so the founder chose a free version built into the app. The proxy keeps the time you last used the app in a cookie (`rs-last-seen`, updated at most once an hour). A visit more than 30 days after the last one ends that device's session (`signOut` with scope `local`, which also cancels it in Supabase) and shows "You were signed out after 30 days away" on the sign-in page. Other devices stay signed in. A missing cookie starts the clock instead of signing you out, so nobody is signed out the day this ships. Known limit: the cookie lives in your browser, so someone holding the unlocked phone could keep it fresh; the rule is about idle sessions, not a stolen phone.
+
+## 2026-12-09: AI tags moved from milestone 2 to the backlog
+There is no AI provider that is free and will stay free, and the budget is zero. The importer already takes the category and tags from the page's own data and suggests existing tags while typing, so the gap is small. Revisit if a lasting free option appears; sending page text to any provider still needs the founder's approval.
